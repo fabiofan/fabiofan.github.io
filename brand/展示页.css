@@ -65,3 +65,14 @@ output { color: #ccc; font-size: 12px; font-variant-numeric: tabular-nums; lette
   .pager { display: none; }
   .mobile-hint { display: inline; }
 }
+
+/* The hosting badge occupies the lower-right corner independently of this grid. */
+body:has(> #mulepage-footer) > nav[aria-label="作品导航"] {
+  padding-inline-end: max(144px, env(safe-area-inset-right));
+}
+@media (max-width: 350px) {
+  body:has(> #mulepage-footer) > nav[aria-label="作品导航"] {
+    padding-inline-end: max(16px, env(safe-area-inset-right));
+    padding-block-end: max(56px, env(safe-area-inset-bottom));
+  }
+}

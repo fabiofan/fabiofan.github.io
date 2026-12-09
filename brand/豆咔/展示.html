@@ -4,75 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>豆咔 · DOO CRAFTS ｜ 范文博作品集</title>
-  <style>
-    * { box-sizing: border-box; }
-    html { background: #000; color-scheme: dark; }
-    body {
-      margin: 0;
-      height: 100vh;
-      height: 100dvh;
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      background: #000;
-      color: #eee;
-      font: 14px/1.4 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-    }
-    main {
-      overflow-y: auto;
-      overscroll-behavior-y: contain;
-      scroll-snap-type: y mandatory;
-      scrollbar-width: none;
-    }
-    main::-webkit-scrollbar { display: none; }
-    figure {
-      margin: 0;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-    }
-    figure.light { background: #fff; }
-    .art { display: contents; }
-    .art img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      object-fit: contain;
-      cursor: zoom-in;
-    }
-    .art:focus-visible img { outline: 2px solid #74e5df; outline-offset: -3px; }
-    nav {
-      min-height: 48px;
-      padding: 0 max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px, env(safe-area-inset-left));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #000;
-    }
-    nav a, button {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: inherit;
-      font: inherit;
-      text-decoration: none;
-    }
-    nav a { gap: 8px; }
-    .pager { display: flex; align-items: center; gap: 4px; }
-    button { min-width: 44px; justify-content: center; background: transparent; border: 0; cursor: pointer; font-size: 20px; }
-    button:disabled { opacity: .28; cursor: default; }
-    output { color: #ccc; font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .1em; }
-    .mobile-hint { display: none; color: #aaa; font-size: 12px; }
-    @media (max-width: 700px) and (orientation: portrait) {
-      main { scroll-snap-type: none; }
-      figure { height: auto; }
-      .art img { height: auto; }
-      .pager { display: none; }
-      .mobile-hint { display: inline; }
-    }
-  </style>
+  <link rel="stylesheet" href="../展示页.css?v=20261209-controls">
+  <style>figure { --paper: transparent; } figure.light { --paper: #fff; }</style>
   <link rel="icon" href="/favicon.svg">
 </head>
 <body>

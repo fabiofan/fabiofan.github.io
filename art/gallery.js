@@ -3,6 +3,11 @@
 
   const viewport = document.getElementById('viewport');
   const world = document.getElementById('world');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const hashMatch = location.hash.match(/^#work-(\d+)$/);
+  const firstWork = hashMatch ? Number(hashMatch[1]) - 1 : 0;
+  const entranceWalk = !navigator.connection?.saveData && window.createGalleryEntrance?.(viewport, world);
+  if (firstWork >= 0 && firstWork <= 1 && !reduced.matches) entranceWalk?.prepare(1 - firstWork);
   const works = [];
   const contactRims = [];
   const wallPictures = [];
@@ -432,7 +437,6 @@
     return [x, y, z, Math.atan2(tx - x, z - tz) / rad, Math.atan2(ty - y, horizontal) / rad, Math.hypot(horizontal, ty - y)];
   }
 
-  const entranceWalk = window.createGalleryEntrance?.(viewport, world);
   let stations = [];
   let focal = 0;
   let readingFocal = 0;
@@ -445,7 +449,6 @@
     const aspect = width / height;
     const lens = aspect < .88 ? .88 : 1.13;
     focal = viewport.clientHeight * lens;
-    if (position <= 1 && !reduced.matches) entranceWalk?.prepare();
     entranceWalk?.setFocal(entranceFocal());
     const readingLens = Math.min(lens, .84 * aspect * 184 / caseWidth);
     readingFocal = viewport.clientHeight * readingLens;
@@ -484,12 +487,10 @@
   }
 
   const last = works.length - 1;
-  const hashMatch = location.hash.match(/^#work-(\d+)$/);
-  let position = clamp(hashMatch ? Number(hashMatch[1]) - 1 : 0, 0, last);
+  let position = clamp(firstWork, 0, last);
   let destination = position;
   let motion = null;
   let frame = 0;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Piecewise cubic interpolation with limited derivatives keeps camera positions continuous
   // and prevents overshooting a wall or reversing through a stationary turning point.
@@ -643,7 +644,7 @@
       if (started) return;
       entranceWalk.cancel();
     }
-    if (destination <= 1) entranceWalk?.prepare();
+    if (destination <= 1) entranceWalk?.prepare(1 - destination);
     if (leavingFilm) {
       motion = null;
       render();
@@ -741,6 +742,9 @@
   window.addEventListener('hashchange', () => {
     const match = location.hash.match(/^#work-(\d+)$/);
     if (match) goTo(Number(match[1]) - 1);
+  });
+  reduced.addEventListener('change', ({matches}) => {
+    if (matches && motion) goTo(destination, true);
   });
   window.GalleryUI.init(works, {goTo, next, previous});
   window.addEventListener('resize', layout);

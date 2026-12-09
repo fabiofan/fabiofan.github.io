@@ -122,3 +122,50 @@ body[data-project="dali"] :focus-visible { outline-color:#e8c9a1; }
   .section-intro-note { font-size:15px; }
   .chapter-jump { bottom:6px; }
 }
+
+/* These insets apply only when the host injects its own fixed controls. */
+body:has(> #mulepage-bar) { --host-bar-height:48px; }
+body:has(> #mulepage-footer) {
+  --host-badge-space:max(56px,env(safe-area-inset-bottom));
+  padding-block-end:var(--host-badge-space);
+}
+body:has(> :is(#mulepage-bar,#mulepage-footer)) > [data-mast] {
+  position:sticky;
+  top:var(--host-bar-height,0px);
+  width:max-content;
+  height:0;
+  padding-block:0;
+  align-items:flex-start;
+}
+body[data-project="forum"]:has(> :is(#mulepage-bar,#mulepage-footer)) > [data-mast] { margin-inline-start:auto; }
+body:has(> :is(#mulepage-bar,#mulepage-footer)) > [data-mast] > a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin-block-start:8px;
+  padding:.35rem .7rem;
+  border-radius:4px;
+  background:var(--night);
+  color:var(--light);
+}
+body:has(> #mulepage-bar) .skip-film:focus { top:calc(var(--host-bar-height) + 1rem) !important; }
+body:has(> :is(#mulepage-bar,#mulepage-footer)) #detail[open] {
+  top:var(--host-bar-height,0px) !important; /* The host adds an inline top to fixed elements. */
+  bottom:var(--host-badge-space,0px);
+  height:auto;
+}
+body:has(> :is(#mulepage-bar,#mulepage-footer)) #detail::backdrop { background:transparent; }
+body[data-project="forum"]:has(> #mulepage-footer) .materials-next {
+  bottom:max(var(--host-badge-space),clamp(6px,3.4svh,42px));
+}
+body[data-project="morandi"]:has(> #mulepage-bar) .prologue .m-enter {
+  top:max(calc(7% - 10px),calc(var(--host-bar-height) + 8px));
+}
+@media (max-height:500px) and (orientation:landscape) {
+  body.is-film[data-project="dali"]:has(> #mulepage-footer) .film-controls {
+    padding-inline-end:max(clamp(18px,2.5vw,46px),calc(144px - (100vw - var(--aperture-w)) / 2));
+  }
+  body[data-project="morandi"]:has(> #mulepage-bar) .prologue .m-enter {
+    top:max(calc(7% - 10px),calc(var(--host-bar-height) + 60px));
+  }
+}

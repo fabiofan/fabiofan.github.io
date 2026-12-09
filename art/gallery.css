@@ -37,7 +37,17 @@ button:focus-visible { outline: 2px solid #f1ce98; outline-offset: 4px; }
 .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px; color: var(--quiet); letter-spacing: .07em; font: 500 13px/1.4 var(--ui); transition: color .18s; }
 .ui-button:hover { color: white; }
 .directory-symbol { width: 12px; height: 12px; background: linear-gradient(currentColor, currentColor) left top / 5px 5px no-repeat, linear-gradient(currentColor, currentColor) right top / 5px 5px no-repeat, linear-gradient(currentColor, currentColor) left bottom / 5px 5px no-repeat, linear-gradient(currentColor, currentColor) right bottom / 5px 5px no-repeat; opacity: .8; }
-.gallery-bottom { bottom: max(clamp(21px, 4.9vh, 57px), env(safe-area-inset-bottom)); align-items: flex-end; }
+.gallery-bottom {
+  --gallery-bottom-inset: max(clamp(21px, 4.9vh, 57px), env(safe-area-inset-bottom));
+  bottom: var(--gallery-bottom-inset);
+  align-items: flex-end;
+}
+/* Reserve space for the hosting service’s bottom-right control. */
+body:has(> #mulepage-footer) .route-controls {
+  margin-bottom: max(0px, calc(56px - var(--gallery-bottom-inset)));
+}
+/* The host adjusts fixed elements inline. A native modal uses the full viewport. */
+body:has(> #mulepage-bar) .gallery-dialog[open] { top: 0 !important; }
 .art-label { text-shadow: 0 1px 15px rgb(8 9 8 / .36); }
 .art-medium { display: flex; gap: 11px; align-items: center; margin: 0 0 10px; font-family: var(--cn); font-size: 13px; letter-spacing: .18em; color: var(--quiet); }
 #art-size { padding-left: 10px; border-left: 1px solid rgb(239 230 212 / .42); font: 400 12px/1.05 Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
@@ -90,7 +100,7 @@ button:focus-visible { outline: 2px solid #f1ce98; outline-offset: 4px; }
 @media (pointer: coarse) { .pointer-hint, .scroll-mark { display: none; } .touch-hint { display: inline; } }
 @media (max-width: 650px) {
   :root { --edge: max(18px, 4.6vw); }
-  .gallery-bottom { bottom: max(16px, env(safe-area-inset-bottom)); }
+  .gallery-bottom { --gallery-bottom-inset: max(16px, env(safe-area-inset-bottom)); }
   .gallery-hint { display: none; }
   .art-medium { margin-bottom: 5px; font-size: 12px; gap: 7px; }
   .medium-rule { width: 15px; }
@@ -109,7 +119,7 @@ button:focus-visible { outline: 2px solid #f1ce98; outline-offset: 4px; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .gallery-mast { top: max(6px, env(safe-area-inset-top)); }
-  .gallery-bottom { bottom: max(10px, env(safe-area-inset-bottom)); }
+  .gallery-bottom { --gallery-bottom-inset: max(10px, env(safe-area-inset-bottom)); }
   .art-medium { margin-bottom: 1px; }
   #art-title { font-size: 26px; }
   .original-button { margin-top: 1px; min-height: 27px; }

@@ -105,16 +105,20 @@
     }
   }
 
+  const download = new AbortController();
+  let mediaUrl;
   let finished = false;
   let watchdog;
+  let lastTime = -1;
   function armWatchdog(delay) {
     clearTimeout(watchdog);
-    watchdog = setTimeout(() => finish(), delay);
+    watchdog = setTimeout(finish, delay);
   }
   function finish(pickedId) {
     if (finished) return;
     finished = true;
     clearTimeout(watchdog);
+    download.abort();
     stage.removeEventListener('pointermove', pickMovingLeaf);
     if (frameCallback !== undefined) film.cancelVideoFrameCallback(frameCallback);
     const restoreKeyboard = document.activeElement === skip;
@@ -127,7 +131,10 @@
     if (restoreKeyboard) stage.querySelector('.leaf').focus({ preventScroll:true });
     // The verified film ends on the same framing as the links underneath.
     film.pause();
+    film.removeAttribute('src');
+    film.load();
     film.remove();
+    if (mediaUrl) URL.revokeObjectURL(mediaUrl);
     if (!pickedId && !restoreKeyboard && matchMedia('(hover:hover) and (pointer:fine)').matches) {
       requestAnimationFrame(() => {
         const hovered = stage.querySelector('.leaf:hover');
@@ -146,15 +153,32 @@
     if (finished) return;
     film.hidden = false;
     stage.dataset.state = 'open';
-    armWatchdog((Number.isFinite(film.duration) ? film.duration * 1000 : 12000) + 1800);
+    armWatchdog(3500);
+  });
+  film.addEventListener('timeupdate', () => {
+    if (film.hidden || film.currentTime <= lastTime) return;
+    lastTime = film.currentTime;
+    armWatchdog(3500);
   });
   film.addEventListener('ended', () => finish());
   film.addEventListener('error', () => finish());
-  film.addEventListener('waiting', () => armWatchdog(2400));
   reduced.addEventListener('change', event => { if (event.matches) finish(); });
   window.addEventListener('pageshow', event => { if (event.persisted) finish(); });
   window.addEventListener('hashchange', () => { if (returnedTo()) { finish(); restoreFocus(); } });
-  armWatchdog(2400);
-  film.src = file;
-  film.play().catch(() => finish());
+  // Keep the first folded pose while the small file downloads. Decode a local
+  // copy so network pauses cannot replace the approved movement mid-fold.
+  armWatchdog(11000);
+  fetch(file, { signal:download.signal, priority:'high' })
+    .then(response => {
+      if (!response.ok) throw new Error('Opening film unavailable');
+      return response.blob();
+    })
+    .then(blob => {
+      if (finished) return;
+      mediaUrl = URL.createObjectURL(blob);
+      film.src = mediaUrl;
+      armWatchdog(3500);
+      return film.play();
+    })
+    .catch(() => finish());
 })();
