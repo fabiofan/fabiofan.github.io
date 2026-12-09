@@ -7,11 +7,22 @@
   const baseURL = new URL(script.dataset.base || '.', manifestURL);
   const artwork = new Map();
   const listeners = new Set();
+  const pendingRuns = new WeakMap();
   const chinese = /[\u3400-\u9fff\uf900-\ufaff\u3001-\u303f\uff01-\uff65]/;
   const parts = /([\u3400-\u9fff\uf900-\ufaff\u3001-\u303f\uff01-\uff65]+)/;
   const plainTextOnly = new Set(['script','style','title','textarea','option','svg','text','tspan','desc','noscript','template']);
   const textSlots = new Set(['project-title', 'project-description', 'return-projects']);
   let ready = false;
+
+  const visibleRuns = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      visibleRuns.unobserve(entry.target);
+      const paint = pendingRuns.get(entry.target);
+      pendingRuns.delete(entry.target);
+      paint?.();
+    }
+  }, { rootMargin: '160px' });
 
   function subscribe(callback) {
     listeners.add(callback);
@@ -20,14 +31,19 @@
   const serverSnapshot = () => false;
   const snapshot = () => ready;
 
-  async function loadArtwork(entry) {
+  function registerArtwork(entry) {
     const url = new URL(entry.src || entry.id + '.png', baseURL);
     if (!entry.text || !entry.id || url.origin !== location.origin) return;
-    const image = new Image();
-    image.src = url.href;
-    await image.decode();
-    if (!image.naturalWidth || !image.naturalHeight) return;
-    artwork.set(entry.text, { id: entry.id, mask: 'url(' + JSON.stringify(url.href) + ')' });
+    artwork.set(entry.text, { id: entry.id, url: url.href, mask: 'url(' + JSON.stringify(url.href) + ')' });
+  }
+
+  function decodeArtwork(asset) {
+    if (!asset.decoded) {
+      const image = new Image();
+      image.src = asset.url;
+      asset.decoded = image.decode().then(() => Boolean(image.naturalWidth), () => false);
+    }
+    return asset.decoded;
   }
 
   async function load() {
@@ -36,7 +52,7 @@
     const response = await fetch(manifestURL);
     if (!response.ok) return 0;
     const manifest = await response.json();
-    await Promise.allSettled(manifest.runs.map(loadArtwork));
+    manifest.runs.forEach(registerArtwork);
     ready = artwork.size > 0;
     if (ready) {
       document.documentElement.classList.add('fu-art-ready');
@@ -48,13 +64,31 @@
   function wrap(runtime, React) {
     function TextRun({ value }) {
       const available = React.useSyncExternalStore(subscribe, snapshot, serverSnapshot);
-      if (!available) return value;
-
+      const anchor = React.useRef(null);
+      const [painted, setPainted] = React.useState(null);
       const segments = value.split(parts);
-      if (!segments.some(segment => artwork.has(segment))) return value;
+      const hasArtwork = available && segments.some(segment => artwork.has(segment));
+      React.useEffect(() => {
+        const node = anchor.current;
+        if (!hasArtwork || !node) return;
+        let current = true;
+        pendingRuns.set(node, async () => {
+          const assets = value.split(parts).map(segment => artwork.get(segment)).filter(Boolean);
+          const decoded = await Promise.all(assets.map(decodeArtwork));
+          if (current) setPainted({ value, assets: new Set(assets.filter((asset, index) => decoded[index])) });
+        });
+        visibleRuns.observe(node);
+        return () => {
+          current = false;
+          visibleRuns.unobserve(node);
+          pendingRuns.delete(node);
+        };
+      }, [value, hasArtwork]);
+      if (!hasArtwork) return value;
+      const valid = painted?.value === value ? painted.assets : null;
       const children = segments.map((segment, index) => {
         const asset = artwork.get(segment);
-        if (!asset) return segment;
+        if (!valid?.has(asset)) return segment;
         return runtime.jsx('fu-phrase', {
           className: 'fu-phrase',
           'data-fu-id': asset.id,
@@ -62,7 +96,7 @@
           children: segment
         }, index);
       });
-      return runtime.jsx('fu-run', {className: 'fu-run', children});
+      return runtime.jsx('fu-run', {ref: anchor, className: 'fu-run', children});
     }
 
     function decorate(child, key) {

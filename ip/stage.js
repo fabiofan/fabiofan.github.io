@@ -26,7 +26,7 @@ window.PeepholeStage = (() => {
     return {...clip,sheets};
   }
   let assetsPromise;
-  function loadAssets() {
+  function loadAssets(coverPhoto) {
     if (!assetsPromise) assetsPromise = (async()=>{
       const assets={stars:null};
       // Ambient twinkles can arrive after both the initial focus and navigation.
@@ -35,7 +35,7 @@ window.PeepholeStage = (() => {
         assets.stars=PeepholeStars.fromAtlas(atlas);
       }).catch(()=>{});
       const [glide,poster] = await Promise.all([
-        loadClip('clip.json'),loadBitmap('cover-glide-start.webp')
+        loadClip('clip.json'),coverPhoto.decode().then(()=>createImageBitmap(coverPhoto))
       ]);
       return Object.assign(assets,{glide,poster});
     })().catch(error=>{assetsPromise=null;throw error;});
@@ -279,7 +279,7 @@ window.PeepholeStage = (() => {
     const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncPlayback();});
     visibility.observe(stage);
     document.addEventListener('visibilitychange',syncPlayback);
-    loadAssets().then(loaded=>{
+    loadAssets(coverPhoto).then(loaded=>{
       if (destroyed) return;
       assets=loaded;started=performance.now();prepareShell();
       if (g) {
