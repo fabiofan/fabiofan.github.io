@@ -39,7 +39,8 @@
     restoreFocus();
     return;
   }
-  const file = stage.dataset.film;
+  const file = matchMedia('(max-width: 720px)').matches && stage.dataset.filmCompact
+    ? stage.dataset.filmCompact : stage.dataset.film;
   if (!file) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const navigation = performance.getEntriesByType('navigation')[0];

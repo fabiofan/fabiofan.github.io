@@ -323,6 +323,14 @@ window.PeepholeStage = (() => {
       if (options?.active) transition(options.active);
       else if (options) settled(options.scene);
     });
+    window.portfolioCoverMounted=true;
+    if (window.portfolioCoverRequested) {
+      delete window.portfolioCoverRequested;
+      requestAnimationFrame(()=>{
+        if (destroyed || (location.hash && location.hash!=='#home')) return;
+        stage.closest('.hero-sticky[data-scene="0"]')?.querySelector('.cover-enter')?.click();
+      });
+    }
     return {setState,destroy(){
       destroyed=true;
       clearAssetWait();
