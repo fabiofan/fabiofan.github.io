@@ -1,0 +1,12 @@
+.portfolio-return { color: inherit; text-decoration: none; font: 500 14px/1.5 -apple-system, "PingFang SC", sans-serif; white-space: nowrap; pointer-events: auto; }
+.portfolio-return:hover, .portfolio-return:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
+.review-brand { scroll-padding-top: 75px; }
+.review-brand .mast { position: sticky; top: 0; z-index: 5; }
+.portfolio-exit { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+@media (max-width: 580px) {
+  .review-brand .portfolio-return { font-size: 12px; }
+  .review-brand { scroll-padding-top: 62px; }
+  .review-brand .mast-inner { gap: 8px; }
+  .review-brand .mast-inner nav { gap: clamp(8px, 3vw, 14px); }
+}
+

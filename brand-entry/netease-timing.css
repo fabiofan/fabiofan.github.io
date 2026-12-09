@@ -1,0 +1,60 @@
+/* Light at the three original ink terminals, sampled from the official Seedance clip.
+   The measured envelopes are staggered to pass the signal from top to bottom. */
+
+@keyframes netease-upper-signal {
+  0.0% { opacity: 0.000; }
+  1.5% { opacity: 0.134; }
+  2.9% { opacity: 0.447; }
+  4.4% { opacity: 0.596; }
+  5.8% { opacity: 0.693; }
+  8.7% { opacity: 0.824; }
+  11.6% { opacity: 0.937; }
+  14.6% { opacity: 0.997; }
+  17.5% { opacity: 0.970; }
+  19.0% { opacity: 0.865; }
+  20.4% { opacity: 0.647; }
+  21.9% { opacity: 0.407; }
+  23.3% { opacity: 0.197; }
+  24.8% { opacity: 0.049; }
+  27.7% { opacity: 0.000; }
+  100% { opacity: 0; }
+}
+
+@keyframes netease-middle-signal {
+  0% { opacity: 0; }
+  19.2% { opacity: 0.000; }
+  20.7% { opacity: 0.141; }
+  22.2% { opacity: 0.452; }
+  23.8% { opacity: 0.828; }
+  25.3% { opacity: 0.895; }
+  28.3% { opacity: 0.961; }
+  31.5% { opacity: 1.000; }
+  34.5% { opacity: 0.922; }
+  37.6% { opacity: 0.793; }
+  39.1% { opacity: 0.742; }
+  40.6% { opacity: 0.611; }
+  42.2% { opacity: 0.417; }
+  43.7% { opacity: 0.212; }
+  45.2% { opacity: 0.079; }
+  48.3% { opacity: 0.000; }
+  100% { opacity: 0; }
+}
+
+@keyframes netease-lower-signal {
+  0% { opacity: 0; }
+  40.5% { opacity: 0.000; }
+  42.1% { opacity: 0.246; }
+  43.7% { opacity: 0.500; }
+  45.3% { opacity: 0.662; }
+  46.9% { opacity: 0.767; }
+  50.1% { opacity: 0.846; }
+  53.3% { opacity: 0.922; }
+  56.5% { opacity: 1.000; }
+  59.8% { opacity: 0.982; }
+  61.3% { opacity: 0.861; }
+  63.0% { opacity: 0.667; }
+  64.5% { opacity: 0.448; }
+  66.2% { opacity: 0.238; }
+  67.8% { opacity: 0.114; }
+  71%, 100% { opacity: 0; }
+}

@@ -1,0 +1,59 @@
+.catalogue { max-width: 1760px; margin-inline: auto; padding: 0 var(--margin) clamp(35px,6vw,100px); }
+.cover-mast { display:flex; align-items:baseline; align-items:last baseline; justify-content:space-between; gap:1.5rem; padding:clamp(24px,3.25vw,58px) 0 clamp(20px,2vw,36px); }
+.cover-mast h1 { margin:0; font:400 clamp(30.4px,3.4vw,58px)/1 var(--han); }
+.type-art { height:auto; filter:brightness(0); opacity:.9; }
+.projects article { border-top:1px solid var(--line); scroll-margin-top:1rem; }
+.projects article:last-child { border-bottom:1px solid var(--line); }
+.entry { display:grid; align-items:end; gap:clamp(10px,1.45vw,24px); padding:clamp(32px,3.15vw,58px) 0; color:inherit; text-decoration:none; }
+.entry-dali { grid-template-columns: minmax(0,21fr) minmax(0,51fr) minmax(0,24fr); }
+.entry-morandi { grid-template-columns:minmax(0,21fr) minmax(0,24fr) minmax(0,51fr); }
+.entry-forum { grid-template-columns:minmax(0,21fr) minmax(0,30fr) minmax(0,45fr); }
+.entry-copy { align-self:stretch; display:flex; flex-direction:column; align-items:flex-start; padding:clamp(2px,.7vw,14px) 0 2rem; }
+.entry-meta { display:flex; align-items:center; gap:.65em; margin:0; font-size:clamp(13px,1.05vw,17px); color:var(--muted); }
+.entry-meta time { font:normal 1.05em Georgia,serif; font-variant-numeric:lining-nums; }
+.entry-meta::before { content:""; height:1px; width:1.2em; background:currentColor; order:1; }
+.entry-meta span { order:2; }
+.entry h2 { margin:clamp(20px,2vw,38px) 0 clamp(18px,2.6vw,44px); font:400 clamp(30px,3.75vw,64px)/1.18 var(--han); letter-spacing:-.035em; }
+.entry .lead-in { display:block; font-size:.60em; line-height:1.65; margin-bottom:.02em; letter-spacing:0; }
+.type-art { width:100%; display:block; }
+.entry-morandi h2 { width:min(100%,300px); }
+.entry-role { display:flex; flex-wrap:wrap; gap:0 .7em; margin:0; color:var(--muted); font:400 clamp(13px,1.03vw,17px)/1.7 var(--han); }
+.enter { margin-top:auto; padding-top:1.5rem; display:inline-flex; align-items:center; gap:.55em; font-size:clamp(13px,1vw,16px); }
+.enter i { font:1.2em/1 var(--sans); transition:transform .25s; }
+.entry figure { min-width:0; margin:0; }
+.entry figure img { display:block; width:100%; object-fit:cover; background:#e8e5dc; }
+.entry .main-image img { aspect-ratio:2.02; height:auto; }
+.entry-dali .main-image img { object-position:50% 56%; view-transition-name:venue-dali; }
+.entry-dali .secondary-image img { aspect-ratio:1.5; height:auto; }
+.entry-morandi .main-image img { object-position:50% 48%; view-transition-name:venue-morandi; }
+.entry-morandi .secondary-image img { aspect-ratio:1500 / 1269; height:auto; object-fit:contain; background:transparent; }
+.entry-forum .main-image img { aspect-ratio:auto; object-fit:contain; border-radius:min(var(--photo-radius),2%); view-transition-name:venue-forum; }
+.entry-forum .secondary-image img { aspect-ratio:4 / 3; height:auto; }
+.entry figcaption { padding-top:.65em; font:400 clamp(12px,1vw,16px)/1.5 var(--han); color:var(--muted); }
+@media (hover:hover) {
+  .entry:hover .enter i { transform:translate(.16em,-.16em); }
+  .entry:hover .enter { text-decoration:underline; text-underline-offset:.35em; }
+}
+@media (max-width:720px) {
+  .entry { gap:20px 10px; padding-block:25px 27px; }
+  .entry-dali { grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+  .entry-morandi,.entry-forum { grid-template-columns:minmax(0,1fr) minmax(0,2fr); }
+  .entry-copy { grid-column:1/-1; padding:0; display:grid; grid-template-columns: minmax(0,1fr) auto; align-items:baseline; gap:.45rem .25rem; }
+  .entry-meta { grid-column:1 / -1; }
+  .entry h2 { margin:3px 0; font-size:clamp(30px,5.5vw,43px); grid-column:1; }
+  .entry .lead-in { display:inline; font-size:.7em; }
+  .entry-forum h2 br { display:none; }
+  .entry-forum h2 span { white-space:nowrap; }
+  .entry-morandi h2 { width:clamp(147px,30vw,210px); }
+  .entry-role { grid-column:1; }
+  .enter { grid-column:2; grid-row:2/4; align-self:center; margin:0; padding:.55em 0; }
+  .entry:not(.entry-forum) .main-image img { aspect-ratio:1.42; }
+  .entry figure figcaption { font-size:12px; }
+}
+@media (max-width:520px) {
+  .entry-forum { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:18px 14px; }
+  .entry-forum .entry-copy { grid-column:1; display:flex; justify-content:center; gap:0; }
+  .entry-forum .enter { align-self:flex-start; padding:.55em 0 0; }
+  .entry-forum .secondary-image { grid-column:2; align-self:center; }
+  .entry-forum .main-image { grid-column:1 / -1; }
+}

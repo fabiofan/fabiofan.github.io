@@ -1,0 +1,204 @@
+/* The cover atlas already contains the complete Canva letterforms for Fan Wenbo.
+   Keep the actual names in the document for links, selection and screen readers. */
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  @media (forced-colors: none) {
+    .hero-sticky[data-scene="2"] :is(.wordmark, .signature b) {
+      position: relative;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sticky[data-scene="2"] .wordmark span {
+      -webkit-text-fill-color: currentColor;
+    }
+
+    .hero-sticky[data-scene="2"] :is(.wordmark, .signature b)::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--career-name-width, 100%);
+      aspect-ratio: 446 / 63;
+      background-color: currentColor;
+      /* Name tile at (8,320), 690 × 94 in a 1920 × 424 alpha atlas. */
+      -webkit-mask: url("glass-relief.png") 0.650407% 96.969697% / 278.26087% 451.06383% no-repeat;
+      mask: url("glass-relief.png") 0.650407% 96.969697% / 278.26087% 451.06383% no-repeat;
+    }
+
+    .hero-sticky[data-scene="2"] .wordmark {
+      --career-name-width: 4.9em;
+    }
+  }
+}
+
+/* Keep the heading and navigation in view as the timeline grows. */
+.experience-copy {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: center;
+  max-height: calc(100% - 216px);
+  color: #faf9f6;
+}
+.experience-copy h2 {
+  grid-column: 1 / -1;
+  font-size: clamp(46px, 4.25vw, 64px);
+  line-height: 1.16;
+  margin: 0 0 clamp(12px, 2.2vh, 24px);
+}
+.experience-copy .career {
+  grid-column: 1 / -1;
+  min-height: 0;
+  align-self: stretch;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a7a8ab80 transparent;
+  margin: 0 0 clamp(10px, 1.8vh, 20px);
+}
+.experience-copy .career > div {
+  border-top-color: #eae5df40;
+  padding: clamp(8px, 1.4vh, 16px) 0;
+}
+.experience-copy .career > div[hidden] { display: none; }
+.experience-copy .career > div > span {
+  display: block;
+  color: #d4d6dc;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.experience-copy .career :is(h3, p), .about-copy :is(.role, .bio) {
+  font-family: "Portfolio FuChen", Arial, "Kaiti SC", STKaiti, "Microsoft YaHei", sans-serif;
+}
+.experience-copy .career h3 {
+  gap: 2px 14px;
+  margin: 4px 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+.experience-copy .career h3 small {
+  color: #ecedf0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.experience-copy .career p {
+  display: block;
+  color: #e4e5e9;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.experience-copy :is(.career-toggle, .text-link) {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  min-height: 42px;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid #d5d6db85;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.experience-copy .career-toggle {
+  gap: 8px;
+  margin-right: clamp(14px, 2vw, 32px);
+}
+.experience-copy .text-link { gap: 12px; }
+.experience-copy :is(.career, .career-toggle, .text-link):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.experience-copy .career-chevron {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+.experience-copy .career-toggle[aria-expanded="true"] .career-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.hero-sticky[data-scene="2"] .hero-footer { pointer-events: none; }
+.hero-sticky[data-scene="2"] .hero-footer button { pointer-events: auto; }
+
+@media (min-width: 701px) {
+  .experience-copy .career[data-expanded="true"] > div { padding-block: 9px; }
+}
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  .experience-copy {
+    inset: 40% 6vw 136px;
+    max-width: none;
+    max-height: none;
+    width: auto;
+    transform: none;
+  }
+}
+@media (min-width: 701px) and (max-height: 780px) {
+  .experience-copy .career > div,
+  .experience-copy .career[data-expanded="true"] > div { padding-block: 6px; }
+}
+
+@media (max-width: 700px) {
+  #home:has(> .hero-sticky[data-scene="2"]) { --stage-height: 100svh; }
+  .experience-copy {
+    top: 40%;
+    bottom: 98px;
+    max-height: none;
+    padding-top: 0;
+    background: transparent;
+  }
+  .experience-copy h2 {
+    font-size: clamp(32px, 9.2vw, 40px);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .experience-copy .career { margin-bottom: 4px; }
+  .experience-copy .career > div { padding: 8px 0; }
+  .experience-copy .career > div > span { font-size: 12px; }
+  .experience-copy .career h3 { gap: 1px 10px; font-size: 19px; }
+  .experience-copy .career h3 small,
+  .experience-copy .career p,
+  .experience-copy :is(.career-toggle, .text-link) { font-size: 15px; }
+  .experience-copy :is(.career-toggle, .text-link) { min-height: 44px; }
+}
+@media (max-width: 700px) and (max-height: 630px) {
+  .hero-sticky[data-scene="2"] .site-header { padding: 16px; gap: 8px; }
+  .hero-sticky[data-scene="2"] .site-header .wordmark { font-size: 18px; white-space: nowrap; }
+  .hero-sticky[data-scene="2"] .site-header nav { font-size: 11px; gap: 10px; white-space: nowrap; }
+  .hero-sticky[data-scene="2"] .experience-copy { left: 16px; right: 16px; }
+  .hero-sticky[data-scene="2"] .hero-footer { padding: 34px 16px 14px; }
+  .hero-sticky[data-scene="2"] .scene-dots { bottom: 45px; }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  #home:has(> .hero-sticky[data-scene="2"]) { --stage-height: 100svh; }
+  .hero-sticky[data-scene="2"] .site-header,
+  .hero-sticky[data-scene="2"] .hero-footer { padding-block: 10px; }
+  .hero-sticky[data-scene="2"] .scene-dots { bottom: 7px; }
+  .hero-sticky[data-scene="2"] .skip-story { bottom: 62px; }
+  .hero-sticky[data-scene="2"] .experience-copy {
+    top: 50%;
+    bottom: auto;
+    left: 5%;
+    right: auto;
+    width: 44%;
+    max-height: calc(100% - 124px);
+    padding: 0;
+    transform: translateY(-50%);
+    background: transparent;
+  }
+  .experience-copy h2 { font-size: 32px; margin-bottom: 5px; }
+  .experience-copy .career { margin-bottom: 2px; }
+  .experience-copy .career > div { padding-block: 6px; }
+  .experience-copy :is(.career-toggle, .text-link) { min-height: 36px; }
+}
+
+/* Keep the two sentences readable beneath the lens on narrow screens. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .peephole-chapter .about-copy .bio .line-block:last-child { display: block; }
+}

@@ -1,0 +1,119 @@
+@import url("./vasari-material.css");
+@import url("./dooka-expression.css");
+@import url("./netease-signal.css");
+
+#works.has-brand-chapter {
+  --works-gutter: 6vw;
+  padding-inline: var(--works-gutter);
+}
+#works.has-brand-chapter > .section-heading { margin-bottom: clamp(22px, 2.8vw, 50px); }
+#works > .section-heading .section-aside { display: none; }
+.works-chapters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(18px, 3vw, 42px);
+  margin-bottom: clamp(32px, 6vw, 80px);
+}
+.works-chapters a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 8px 2px;
+  border-top: 1px solid #f4f1e94d;
+  color: #f4f1e9;
+  font-size: clamp(16px, 1.45vw, 23px);
+  text-decoration: none;
+  text-underline-offset: .25em;
+  scroll-margin-top: 20px;
+}
+.works-chapters a:is(:hover, :focus-visible) { text-decoration: underline; }
+.works-chapters a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.works-chapters a span[aria-hidden="true"] { color: #c9c9d5; font-family: system-ui, sans-serif; }
+.brand-entry {
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 clamp(42px, 5vw, 88px);
+  color: #f4f1e9;
+  scroll-margin-top: 18px;
+}
+.brand-entry::before {
+  content: "";
+  position: absolute;
+  inset: -20px calc(0px - var(--works-gutter)) -28px;
+  background: linear-gradient(transparent, #08090b 20px, #08090b calc(100% - 28px), transparent);
+  z-index: -1;
+  pointer-events: none;
+}
+.brand-entry:focus { outline: none; }
+#brand-heading {
+  width: 6.1em;
+  position: relative;
+  margin: 0 0 clamp(18px, 2vw, 32px);
+  font: 400 clamp(26px, 3.1vw, 50px)/1.2 "Portfolio FuChen", "字由拂尘", "Songti SC", serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  #brand-heading { color: transparent; }
+  #brand-heading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f4f1e9;
+    -webkit-mask: url("品牌形象与识别.png") left center / contain no-repeat;
+    mask: url("品牌形象与识别.png") left center / contain no-repeat;
+    pointer-events: none;
+  }
+}
+@media (forced-colors: active), print {
+  #brand-heading { color: inherit; }
+  #brand-heading::before { display: none; }
+}
+.brand-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(20px, 3.4vw, 56px);
+  margin-inline: calc(0px - var(--works-gutter));
+}
+.brand-gallery a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: clamp(115px, 14vw, 220px);
+  overflow: hidden;
+}
+.brand-gallery img { display: block; flex: none; width: auto; max-width: none; height: 100%; }
+.brand-gallery #work-dooka { background: #141414; }
+.brand-gallery #work-netease { background: #b92d28; }
+/* Match the dark side margins to the two edges of the original photograph. */
+#work-babycare {
+  background:
+    linear-gradient(#1d0a0c, #311417 50%, #38070c 72%, #3e060b) right / 50.1% 100% no-repeat,
+    linear-gradient(#140c0c, #180e0e 50%, #240c0d 72%, #3e070c);
+}
+#work-babycare img {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #work-babycare { transition: filter 220ms ease-out; }
+  #work-babycare:hover { filter: brightness(1.1); }
+}
+.brand-gallery a:focus-visible { outline: 3px solid white; outline-offset: -5px; z-index: 1; }
+.brand-gallery a[data-restored-focus]:focus { outline: none; }
+@media (max-width: 800px) {
+  #works.has-brand-chapter > .section-heading { gap: 16px; flex-direction: column; align-items: flex-start; }
+  .works-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  #works.has-brand-chapter { --works-gutter: 22px; }
+  .brand-gallery a { height: clamp(106px, 31vw, 160px); }
+}
+@media (max-width: 580px) {
+  .works-chapters { grid-template-columns: 1fr; }
+  .works-chapters a { min-height: 48px; }
+}

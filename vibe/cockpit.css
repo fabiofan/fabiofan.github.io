@@ -1,0 +1,172 @@
+.workflow-studio {
+  --ticket: #f4eee2;
+  --ink-on-paper: #342f29;
+  --warm: #e3bc8e;
+  padding: clamp(20px, 2.3vw, 34px) 0 clamp(30px, 4vw, 60px);
+}
+.wf-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: clamp(15px, 2vw, 29px);
+}
+.wf-heading h2 {
+  margin: 0;
+  font-size: clamp(31px, 3.55vw, 57px);
+  line-height: 1.15;
+  font-weight: 550;
+}
+.wf-heading p {margin: 9px 0 0; color: #c8c2ba; font-size: clamp(16px, 1.32vw, 20px); line-height: 1.55}
+.wf-metric {display: grid; flex-shrink: 0; text-align: right; gap: 2px}
+.wf-metric strong {color: #f0cfaa; font-size: clamp(18px, 2vw, 29px); line-height: 1; font-weight: 400}
+.wf-metric b {font-family: Georgia, serif; font-size: 1.7em; font-weight: 400}
+.wf-metric > span {color: #bfb8ad; font-size: 13px}
+.wf-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(245px, .85fr);
+  color: var(--ink-on-paper);
+  background: var(--ticket);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.wf-stage {display: flex; flex-direction: column; min-width: 0; background: #282522; color: #f8f0e1}
+.wf-board {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: 1;
+  min-height: 240px;
+  aspect-ratio: 16 / 9;
+  background-color: #242220;
+  background-image: radial-gradient(#94877450 .7px, transparent 1px);
+  background-size: 10px 10px;
+}
+.wf-art {position: absolute; inset: 0; display: grid; place-items: center; isolation: isolate}
+.wf-art img {display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 0}
+.wf-art[data-format=cover] {inset: 12px 0}
+.wf-stage figcaption {
+  padding: 9px clamp(10px, 1.25vw, 20px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: #e5ded3;
+  font-size: clamp(13px, 1.05vw, 16px);
+}
+.wf-size {font: 500 clamp(10px, .9vw, 12px)/1.2 var(--sans); color: #cfc8be; white-space: nowrap; font-variant-numeric: tabular-nums}
+.wf-ticket {
+  color-scheme: light;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(15px, 1.8vw, 30px);
+  padding: clamp(18px, 2vw, 35px);
+  min-width: 0;
+}
+.wf-ticket-top {display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: clamp(18px, 1.65vw, 25px)}
+.wf-signal {height: 8px; width: 8px; background: #9b774c; border-radius: 50%; box-shadow: 0 0 0 4px #9b774c1c}
+[data-state=deliver] .wf-signal {background: #60785c; box-shadow: 0 0 0 4px #60785c20}
+.wf-progress {display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; list-style: none; gap: 4px; margin: 0}
+.wf-progress li {padding-top: 6px; border-top: 2px solid #d2c9b8; color: #756d62; font-size: 14px}
+.wf-progress li[aria-current] {border-color: #3a342d; color: #2b2823}
+.wf-progress li.wf-done {border-color: #8a967c}
+.wf-choices {border: 0; margin: 0; padding: 0; min-width: 0}
+.wf-choices legend, .wf-record dl dt {padding: 0; margin-bottom: 7px; color: #615a50; font-size: 15px}
+.wf-choices label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 42px;
+  border: 1px solid #c9bfae;
+  border-radius: 5px;
+  font-size: 17px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.wf-choices label + label {margin-top: 5px}
+.wf-choices label:has(:checked) {border-color: #8b795e; background: #e6dac6}
+.wf-choices input {margin: 0; accent-color: #594936}
+.wf-choices small {margin-left: auto; font: 12px/1.2 var(--sans); color: #625b50}
+.wf-status {font-size: 23px; line-height: 1.4}
+.wf-record dl {margin: 7px 0 0; font-size: 16px}
+.wf-record dl > div {display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid #d4c9b7}
+.wf-record dl dt, .wf-record dl dd {margin: 0}
+.wf-actions {display: flex; align-items: center; gap: 12px; flex-wrap: wrap}
+.wf-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  background: #35302a;
+  color: #fff8eb;
+  font-size: 17px;
+  text-align: left;
+  white-space: nowrap;
+}
+.wf-primary:hover {background: #4f4439}
+.wf-primary:disabled {background: #d5cdc0; color: #655d53; cursor: default}
+.wf-primary > span[aria-hidden=true] {font: 20px/1 var(--sans)}
+.wf-reset {padding: 6px 0; border: 0; color: #514b42; background: transparent; font-size: 15px; min-height: 40px}
+.wf-logic {margin-top: 10px; border-bottom: 1px solid #493f34}
+.wf-logic summary {display: flex; align-items: center; gap: 10px; width: fit-content; padding: 9px 0; font-size: 16px; color: #d0c1ad; cursor: pointer; list-style: none}
+.wf-logic summary::-webkit-details-marker {display:none}
+.wf-logic summary::after {content: '+'; font: 17px/1 var(--sans)}
+.wf-logic[open] summary::after {content: '−'}
+.wf-logic summary:focus-visible {outline: 2px solid #eea153; outline-offset: 3px}
+.wf-map {
+  --reach: 22px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: calc(2 * var(--reach));
+  padding: 20px clamp(20px, 4vw, 58px);
+  margin-bottom: 12px;
+  border-radius: 8px;
+  color: #38322b;
+  background: #f4eee2;
+}
+.wf-map > p {position: relative; padding: 12px 18px; border: 1px solid #aa9472; border-radius: 4px; font-size: 19px}
+.wf-map dl {display: grid; grid-auto-rows: 1fr; margin: 0}
+.wf-map dl > div {position: relative; align-content: center; padding: 9px 0}
+.wf-map dt {font-size: 18px}
+.wf-map dd {margin: 2px 0 0; color: #625a4e; font-size: 15px; line-height: 1.5}
+.wf-map dl > div::before, .wf-map dl > div::after, .wf-map > p::after {position: absolute; content: ''}
+.wf-map > p::after {left: 100%; top: 50%; width: var(--reach); border-top: 1px solid #aa9472}
+.wf-map dl > div::after {right: 100%; top: 50%; width: var(--reach); border-top: 1px solid #aa9472}
+.wf-map dl > div::before {left: calc(-1 * var(--reach)); top: 0; bottom: 0; border-left: 1px solid #aa9472}
+.wf-map dl > div:first-child::before {top: 50%}
+.wf-map dl > div:last-child::before {bottom: 50%}
+.workflow-studio [hidden] {display: none !important}
+@media (max-width: 719px) {
+  .wf-heading {align-items: flex-start}
+  .wf-heading h2 {font-size: clamp(23px, 6.4vw, 36px)}
+  .wf-heading p {font-size: 15px; line-height: 1.5}
+  .wf-metric {margin-top: 2px}
+  .wf-metric > span {font-size: 11px}
+  .wf-bench {grid-template-columns: minmax(0, 1fr)}
+  .wf-board {min-height: 0; aspect-ratio: 16/9}
+  .wf-ticket {gap: 12px; padding: 16px}
+  .wf-ticket-top {font-size: 17px}
+  .wf-art[data-format=cover] {inset: 5px 0}
+  .wf-choices label {min-height: 40px}
+  .wf-map {grid-template-columns: 1fr; gap: 0; --reach: 13px}
+  .wf-map > p {justify-self: start; padding: 7px 12px}
+  .wf-map > p::after {display: none}
+  .wf-map dl {margin-left: 26px; grid-auto-rows: auto}
+  .wf-map dl > div:first-child::before {top: 0}
+}
+@media (max-width: 375px) {
+  .wf-heading {display: grid; gap: 8px}
+  .wf-heading p {margin-top: 5px}
+  .wf-metric {display: flex; align-items: baseline; gap: 8px; text-align: left; margin: 0}
+  .wf-metric b {font-size: 1.4em}
+}

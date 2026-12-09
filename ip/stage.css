@@ -1,0 +1,288 @@
+/* A single source-sized illustration sets the aperture in every scene, including first paint. */
+#home.scroll-stage:has(> .peephole-chapter) { --stage-height:100svh; }
+.peephole-chapter { container-type:size; background:#070708; --background:#0a0a0b; --foreground:#f3f2ef; color:var(--foreground); }
+.peephole-chapter .hero-footer { background:linear-gradient(transparent,rgba(4,4,5,.48)); }
+.peephole-chapter .signature>span { color:#b8b8b7; }
+.peephole-chapter .scene-copy { filter:drop-shadow(0 2px 16px rgba(0,0,0,.65)); }
+.peephole-chapter .ip-stage, .peephole-chapter .scene-copy {
+  --poster-height:min(49cqw,85cqh);
+  --lens-radius:calc(var(--poster-height) * .48);
+}
+.peephole-chapter .visual-stage.ip-stage {
+  inset: 0;
+  transition: none;
+  container-type: size;
+  background:
+    radial-gradient(ellipse 52% 66% at 48% 46%,#151518 0%,#0c0c0e 57%,transparent 100%),
+    radial-gradient(ellipse 57% 13% at 50% 86%,#141416 0%,transparent 88%),
+    linear-gradient(125deg,#070708 0%,#030304 53%,#020203 100%);
+}
+/* The low pool of light places the floating lens above a dark floor. */
+.ip-stage::before {
+  content:""; position:absolute; pointer-events:none;
+  left:16%; right:16%; top:calc(50% + var(--lens-radius) - 6%); height:13%;
+  background:radial-gradient(ellipse at center,rgba(159,156,151,.16),rgba(116,116,116,.045) 39%,transparent 70%);
+}
+.ip-stage .ip-optics { position:absolute; inset:0; pointer-events:none; }
+.lens-light {
+  position:absolute; top:0; left:0; width:964px; height:992px; z-index:2;
+  visibility:hidden; pointer-events:none; transform-origin:0 0;
+}
+.lens-light-glass,.lens-light-rim {position:absolute; border-radius:50%; overflow:hidden;}
+.lens-light-glass {inset:6.55% 6.85%; clip-path:ellipse(50% 50% at center);}
+.lens-light-panel,.lens-light-return,.lens-light-arc {
+  position:absolute; pointer-events:none; will-change:transform;
+}
+.lens-light-panel {
+  left:1%; top:-16%; width:73%; height:108%; border-radius:50%;
+  background:
+    radial-gradient(ellipse 44% 57% at 49% 21%,rgba(255,247,224,.21),transparent 89%),
+    linear-gradient(99deg,transparent 34%,rgba(255,254,245,.10) 41%,rgba(255,255,252,.19) 43%,transparent 46%);
+  mask-image:radial-gradient(ellipse 68% 57% at 41% 25%,#000 24%,transparent 91%);
+}
+.lens-light-return {
+  right:-14%; bottom:-9%; width:82%; height:80%; border-radius:50%;
+  background:radial-gradient(ellipse 45% 32% at 53% 70%,rgba(255,210,155,.12),transparent 90%);
+}
+.lens-light-rim {
+  inset:0;
+  mask-image:radial-gradient(ellipse 50% 50% at center,transparent 85.2%,rgba(0,0,0,.36) 86.4%,transparent 87.5%,transparent 91%,#000 92%,rgba(0,0,0,.25) 94.5%,transparent 96.2%);
+}
+.lens-light-arc {
+  inset:-5%; background:conic-gradient(from 0deg,transparent 0deg 173deg,rgba(255,205,140,.09) 207deg,
+    transparent 238deg 273deg,rgba(255,231,190,.25) 292deg,rgba(255,252,233,.88) 311deg,
+    rgba(255,225,174,.10) 330deg,transparent 350deg);
+}
+.ip-stage .ip-poster, .ip-stage .cover-photo, .ip-stage .ip-lens {
+  position:absolute; display:block; pointer-events:none;
+}
+.ip-stage .cover-gaze {
+  position:absolute; top:0; left:0; max-width:none;
+  pointer-events:none; transform-origin:0 0;
+}
+.ip-stage .ip-poster, .ip-stage .cover-photo {
+  top:50%; left:50%; height:var(--poster-height); width:auto; max-width:none; aspect-ratio:16/9;
+  /* The glass is centered at (950,533) in the 1920 × 1080 source artwork. */
+  transform:translate(-49.4791667%,-49.3518519%);
+}
+.ip-stage .ip-lens {inset:0;width:100%;height:100%;opacity:0;}
+.ip-stage[data-ready="true"] .ip-lens {opacity:1;}
+.ip-stage[data-ready="true"] .ip-poster {visibility:hidden;}
+.peephole-chapter .ip-stage .hero-shade {background:linear-gradient(180deg,#0404051c,transparent 16% 82%,#04040526);}
+.peephole-chapter .ip-stage .hero-shade::after {content:none;}
+.peephole-chapter .hero-footer {pointer-events:none;}
+.peephole-chapter .hero-footer button {pointer-events:auto;}
+.peephole-chapter .skip-story {z-index:6;}
+/* The about page uses one identity stack beside or above the centered lens. */
+.peephole-chapter[data-scene="1"] .site-header .wordmark {visibility:hidden;pointer-events:none;}
+.peephole-chapter .about-identity {
+  --identity-small:clamp(13px,1.15vw,19px);
+  display:grid;
+  justify-items:start;
+  align-content:start;
+  row-gap:clamp(4px,.65vh,8px);
+  font-family:"Portfolio FuChen",Arial,"Kaiti SC",STKaiti,"Microsoft YaHei",sans-serif;
+}
+.peephole-chapter .about-identity :is(h1,p) {margin:0;}
+.peephole-chapter .about-identity .eyebrow {margin-bottom:.26em;}
+.peephole-chapter .about-identity :is(.eyebrow,.about-latin) {
+  font-family:Arial,"Helvetica Neue",sans-serif;
+}
+.peephole-chapter .about-identity .about-name {
+  font-size:clamp(36px,5.2vw,78px);
+  line-height:1.1;
+  font-weight:400;
+  color:#f5f4f1;
+}
+.peephole-chapter .about-identity .about-position {
+  margin-top:.12em;
+  font-size:clamp(21px,2.45vw,37px);
+  line-height:1.15;
+  color:#f5f4f1;
+}
+.peephole-chapter .about-identity :is(.about-latin,.about-specialty) {
+  font-size:var(--identity-small);
+  line-height:1.35;
+  font-weight:400;
+  color:#d4d9e2;
+}
+
+.peephole-chapter .about-copy .bio {
+  width:100%;
+  max-width:32em;
+  container:about-bio / inline-size;
+  margin:0 auto;
+  text-align:center;
+  font-family:"Portfolio FuChen",Arial,"Kaiti SC",STKaiti,"Microsoft YaHei",sans-serif;
+  font-weight:400;
+  line-height:1.8;
+}
+.peephole-chapter .about-copy .about-bio-sentence {
+  display:block;
+  text-wrap:balance;
+}
+@media (max-width:700px) and (orientation:portrait) {
+  @container about-bio (min-width:256px) {
+    .peephole-chapter .about-copy .about-bio-sentence > span {
+      display:inline-block;
+      white-space:nowrap;
+    }
+  }
+}
+
+/* Titles and details flank the lens. Only the columns receive pointer events. */
+@media (min-width:701px), (orientation:landscape) {
+  .peephole-chapter .about-copy {
+    display:grid;grid-template-columns:minmax(0,1fr) calc(2 * var(--lens-radius)) minmax(0,1fr);
+    column-gap:clamp(12px,1.8cqw,38px);align-items:center;
+    top:50%;left:4.5%;right:4.5%;bottom:auto;transform:translateY(-50%);
+    width:auto;max-width:none;text-align:left;background:none;padding:0;
+    pointer-events:none!important;
+  }
+  .peephole-chapter .copy-visible>* {pointer-events:auto;}
+  .peephole-chapter .about-copy .about-identity {grid-area:1/1;}
+  .peephole-chapter .about-copy .bio {grid-area:1/3;}
+  .peephole-chapter .about-copy .creator-summary {grid-area:3/3;}
+  .peephole-chapter .about-copy .skill-line {grid-area:4/3;}
+  .peephole-chapter .about-copy .text-link {grid-area:5/3;justify-self:start;}
+}
+@media (orientation:landscape) and (max-height:740px) {
+  .peephole-chapter .scene-copy h1 {font-size:clamp(26px,3.5cqw,46px);}
+}
+@media (orientation:landscape) and (max-height:620px) {
+  .peephole-chapter .ip-stage,.peephole-chapter .scene-copy {--poster-height:min(47cqw,67cqh);}
+  .peephole-chapter .site-header {padding-top:14px;padding-bottom:14px;}
+  .peephole-chapter .hero-footer {padding-top:12px;padding-bottom:10px;}
+  .peephole-chapter .scene-dots {bottom:8px;}
+  .peephole-chapter .scene-copy .bio {font-size:13px;line-height:1.4;}
+  .peephole-chapter .scene-copy .creator-summary,.peephole-chapter .scene-copy .skill-line {margin:6px 0;gap:3px 10px;}
+  .peephole-chapter .scene-copy .text-link {padding-bottom:3px;}
+  .peephole-chapter .skip-story {top:auto;bottom:54px;}
+}
+
+@media (max-width:700px), (max-width:900px) and (orientation:portrait) {
+  .ip-stage::before {left:3%;right:3%;}
+}
+@media(max-width:360px) {
+  .peephole-chapter .site-header{padding:21px 13px;gap:8px;}
+  .peephole-chapter .wordmark{font-size:18px;white-space:nowrap;}
+  .peephole-chapter .site-header nav{gap:9px;font-size:11px;white-space:nowrap;}
+  .peephole-chapter .hero-footer{align-items:center;gap:4px;padding:36px 13px 20px;}
+  .peephole-chapter .signature b{font-size:10px;letter-spacing:1.2px;white-space:nowrap;}
+  .peephole-chapter .scene-dots{position:static;transform:none;gap:2px;}
+  .peephole-chapter .scene-dots button{font-size:10px;padding:9px 3px;}
+  .peephole-chapter .next-cue{gap:4px;font-size:10px;white-space:nowrap;}
+}
+
+/* Portrait screens use the space above and below the centered lens for copy. */
+@media (max-width:700px) and (orientation:portrait) {
+  .peephole-chapter .ip-stage, .peephole-chapter .scene-copy {
+    --poster-height:min(90cqw,44cqh,max(150px,calc(100cqh - 354px)));
+  }
+  .peephole-chapter .about-copy {
+    --lens-gap:clamp(8px,1.5cqh,16px);
+    top:calc(50% + var(--lens-radius) + var(--lens-gap));
+    left:clamp(18px,6cqw,48px);right:clamp(18px,6cqw,48px);bottom:auto;
+    width:auto;max-width:none;transform:none;background:transparent;padding:0;text-align:left;
+  }
+  .peephole-chapter .about-copy {display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px;row-gap:4px;}
+  .peephole-chapter .about-copy .about-identity {
+    --identity-small:clamp(12px,3.4cqw,17px);
+    position:absolute;left:0;right:0;justify-items:center;text-align:center;
+    bottom:calc(100% + 2 * (var(--lens-radius) + var(--lens-gap)));
+  }
+  .peephole-chapter .about-identity .eyebrow {font-size:10px;}
+  .peephole-chapter .about-identity .about-name {font-size:clamp(28px,8.9cqw,48px);}
+  .peephole-chapter .about-identity .about-position {font-size:clamp(17px,5.1cqw,28px);}
+  .peephole-chapter .about-copy .bio,.peephole-chapter .creator-summary {grid-column:1/-1;margin:0;max-width:none;}
+  .peephole-chapter .about-copy .bio {font-size:14px;line-height:1.6;}
+  .peephole-chapter .creator-summary {gap:4px 14px;font-size:13px;}
+  .peephole-chapter .skill-line {gap:12px;margin:0;}
+  .peephole-chapter .scene-copy .text-link {justify-self:start;gap:9px;margin:0;padding:3px 0;}
+}
+@media (max-width:700px) and (orientation:portrait) and (max-height:650px) {
+  .peephole-chapter .about-copy .bio {font-size:13px;}
+  .peephole-chapter:not([data-scene="0"]) .skip-story {top:65px;bottom:auto;}
+}
+
+/* The three silhouette masks come from the designer's 1734 × 976 cover. */
+.glass-host, .glass-fallback { position:absolute; inset:0; pointer-events:none; }
+.glass-ready .glass-fallback { visibility:hidden; }
+.glass-fallback span {
+  position:absolute; display:block; left:50%; transform:translate(-50%,-50%);
+  overflow:hidden; color:transparent; white-space:nowrap; pointer-events:none;
+  background:linear-gradient(154deg,#4c4d50 0%,#c8cbcc 26%,#5c6061 38%,#929695 65%,#eef0ed 80%,#595c5f 95%);
+  mask-image:url('/ip/glass-relief.png');mask-repeat:no-repeat;
+}
+.glass-fallback span:nth-child(1) { width:25.72088%;height:6.45492%;top:7.94057%; mask-size:278.26087% 451.06383%;mask-position:0.65041% 96.96970%; }
+.glass-fallback span:nth-child(2) { width:94.75202%;height:26.63934%;top:48.97541%; mask-size:101.05263% 144.21769%;mask-position:40.00000% 6.15385%; }
+.glass-fallback span:nth-child(3) { width:20.99193%;height:6.35246%;top:89.75410%; mask-size:339.82301% 451.06383%;mask-position:53.13653% 96.96970%; }
+
+.ip-stage .cover-photo { height:min(69cqw,71.6cqh); }
+.peephole-chapter[data-scene="0"] .ip-stage:not([data-ready="true"]) .ip-poster { visibility:hidden; }
+.peephole-chapter:not([data-scene="0"]) .cover-photo,
+.ip-stage[data-ready="true"] .cover-photo { visibility:hidden; }
+.peephole-chapter :is(.site-header,.hero-footer,.hero-progress,.skip-story) {
+  transition:opacity .38s ease,visibility 0s;
+}
+.peephole-chapter[data-scene="0"] :is(.site-header,.hero-footer,.hero-progress,.skip-story) {
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .26s ease,visibility 0s .26s;
+}
+.peephole-chapter[aria-busy="true"] :is(.site-header,.hero-footer,.skip-story) {pointer-events:none;}
+.hero-sticky > :is(.skip-story,.hero-progress) {display:none;}
+/* The skills wall uses the footer's bounds to frame the ice and presenter. */
+.hero-sticky > .hero-footer {visibility:hidden;transition:none;}
+.peephole-chapter .scene-copy {transition:opacity .07s linear;}
+.peephole-chapter .copy-visible .reveal-line,
+.hero-sticky[data-scene="2"] .experience-copy.copy-visible .reveal-line {animation:none;opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce) {
+  .peephole-chapter :is(.site-header,.hero-footer,.hero-progress,.skip-story,.scene-copy) {transition:none!important;}
+}
+.peephole-chapter[data-scene="0"] .scene-advance-surface { cursor:pointer; }
+.cover-enter { display:none; }
+.peephole-chapter[data-scene="0"]:not([aria-busy="true"]) .cover-enter {
+  position:absolute; z-index:5; display:block; left:50%; top:89.75%;
+  transform:translate(-50%,-50%); width:24%; height:max(44px,9%); padding:0; cursor:pointer;
+  border:0;background:none; border-radius:8px;
+}
+.cover-enter:focus-visible { outline:2px solid #a2a3a4;outline-offset:2px; }
+@media (orientation:portrait) {
+  .ip-stage .cover-photo { height:min(72cqw,63cqh); }
+  .glass-fallback span:nth-child(1) {top:calc(50% - 46cqw);width:44%; height:6cqw;}
+  .glass-fallback span:nth-child(2) {top:50%;width:96%; height:14.85cqw;}
+  .glass-fallback span:nth-child(3) {top:calc(50% + 46cqw);width:35%; height:5.82cqw;}
+  .peephole-chapter[data-scene="0"]:not([aria-busy="true"]) .cover-enter {top:calc(50% + 46cqw);width:43%;}
+}
+
+/* The original cover is the static shell. A second copy of the same photograph
+   pulls into focus inside the glass while its frame, stars and type stay sharp. */
+.peephole-chapter[data-scene="0"] .ip-stage[data-surface="cover"] .cover-photo { visibility:visible; }
+.ip-stage[data-surface="cover"][data-ready="true"] .ip-lens { opacity:1; }
+.ip-stage .ip-optics::before {
+  content:""; position:absolute; z-index:1; pointer-events:none;
+  left:50%; top:50%; height:min(69cqw,71.6cqh); aspect-ratio:16/9;
+  transform:translate(-49.4791667%,-49.3518519%);
+  background:url('/ip/cover-glide-start.webp') center / 100% 100% no-repeat;
+  /* Keep the sharp inner bevel between the photograph and the red lacquer. */
+  mask-image:radial-gradient(ellipse 21.67% 39.91% at 49.4792% 49.3519%,black 96%,transparent 100%);
+  filter:blur(clamp(8px,1.75vmin,24px));
+}
+@media (orientation:portrait) {
+  .ip-stage .ip-optics::before { height:min(72cqw,63cqh); }
+}
+@keyframes peephole-cover-focus {
+  0%,12% { filter:blur(clamp(8px,1.75vmin,24px)); }
+  50% { filter:blur(clamp(3px,.68vmin,9px)); }
+  85% { filter:blur(.45px); }
+  100% { filter:blur(0); }
+}
+.ip-stage[data-cover-focus="pulling"] .ip-optics::before {
+  animation:peephole-cover-focus 1.55s cubic-bezier(.44,0,.27,1) both;
+}
+.ip-stage[data-cover-focus="done"] .ip-optics::before,
+.peephole-chapter:not([data-scene="0"]) .ip-optics::before { display:none; }
+@media (prefers-reduced-motion:reduce), (scripting:none) {
+  .ip-stage .ip-optics::before { display:none; }
+}
+.ip-stage[data-surface="film"] .ip-optics::before { opacity:0;transition:opacity 150ms ease-out; }

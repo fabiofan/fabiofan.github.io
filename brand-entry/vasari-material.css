@@ -1,0 +1,63 @@
+@charset "UTF-8";
+/* Warm fibres on charcoal-grey stock. Only the ink receives the motion layer. */
+.brand-gallery #work-vasari {
+  isolation: isolate;
+  background-color: #4e4943;
+  background-image:
+    linear-gradient(108deg, rgb(25 21 18 / 10%), transparent 37%, rgb(218 203 176 / 4.5%) 57%, rgb(25 21 18 / 8%)),
+    url("./vasari-paper.webp");
+  background-size: 100% 100%, 405px 405px;
+  background-repeat: no-repeat, repeat;
+}
+
+#work-vasari .vasari-seal {
+  position: relative;
+  display: block;
+  width: auto;
+  height: 88%;
+  aspect-ratio: 999 / 1091;
+}
+
+.brand-gallery #work-vasari .vasari-seal > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#work-vasari .vasari-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 180ms ease-out;
+  -webkit-mask: url("/brand/瓦萨里全案复盘/素材/原案/mark-transparent.png") center / contain no-repeat;
+  mask: url("/brand/瓦萨里全案复盘/素材/原案/mark-transparent.png") center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #work-vasari[data-playing] .vasari-foil { opacity: 1; }
+}
+
+#work-vasari .vasari-foil video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#work-vasari .vasari-seal > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+#work-vasari .vasari-seal > img { transition: opacity 150ms ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  #work-vasari.is-lit .vasari-seal > canvas { opacity: 1; }
+  #work-vasari.is-lit .vasari-seal > img { opacity: 0; }
+  #work-vasari.is-lit[data-playing] .vasari-foil { opacity: .36; }
+}

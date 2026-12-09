@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>瓦萨里艺术 · Vasari Art ｜ 范文博作品集</title>
+  <link rel="stylesheet" href="../展示页.css">
+  <link rel="stylesheet" href="/brand-entry/vasari-material.css">
+  <style>
+    #work-vasari { height: 100%; padding-top: max(48px, calc(44px + env(safe-area-inset-bottom))); background: #000; }
+    #work-vasari .vasari-seal { width: min(62vw, 46svh, 430px); height: auto; }
+    #work-vasari .vasari-seal > img { display: block; width: 100%; height: auto; }
+  </style>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body>
+  <main aria-label="瓦萨里艺术" tabindex="0">
+    <figure id="work-vasari" aria-label="开场">
+      <span class="vasari-seal">
+        <img src="素材/原案/mark-transparent.png" width="999" height="1091" alt="瓦萨里艺术金色徽章">
+        <canvas aria-hidden="true"></canvas>
+        <span class="vasari-foil" aria-hidden="true">
+          <video src="/brand-entry/vasari-foil-seedance.mp4" preload="none" muted loop playsinline disablepictureinpicture></video>
+        </span>
+      </span>
+    </figure>
+    <figure style="--paper: #efe1ce"><a class="art" href="展示页/26.png"><img src="展示页/26.png" width="1920" height="1080" alt="庭院中的瓦萨里艺术徽章与意大利文手写信。"></a></figure>
+    <figure style="--paper: #24211f"><a class="art" href="展示页/27.png?v=88f2cbc3d2"><img src="展示页/27.png?v=88f2cbc3d2" width="1920" height="1080" alt="徽章设计研究，包含历史图像、盾形与卷饰草图，以及四种徽章配色。"></a></figure>
+    <figure style="--paper: #24211f"><a class="art" href="展示页/28.png"><img src="展示页/28.png" width="1920" height="1080" alt="画室与品牌应用。左侧是画室全景，右侧是员工卫衣、儿童围裙和课程档案袋。"></a></figure>
+  </main>
+  <nav aria-label="作品导航">
+    <a href="/?return=brand#work-vasari"><span aria-hidden="true">←</span> 品牌形象与识别</a>
+    <span class="mobile-hint">下滑浏览 · 轻点作品看原图</span>
+    <div class="pager">
+      <button type="button" id="prev" aria-label="上一页" disabled>↑</button>
+      <output aria-label="当前页">1 / 4</output>
+      <button type="button" id="next" aria-label="下一页">↓</button>
+    </div>
+  </nav>
+  <script src="../展示页.js"></script>
+  <script type="module">
+    import { mountVasariLight } from '/brand-entry/vasari-light.js';
+    const opening = document.getElementById('work-vasari');
+    const film = opening.querySelector('video');
+    const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+    mountVasariLight(opening.parentElement);
+    function stopFoil() {
+      delete opening.dataset.playing;
+      film.pause();
+    }
+    opening.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch' && !quiet.matches) {
+        film.play().catch(stopFoil);
+      }
+    });
+    film.addEventListener('playing', () => {
+      if (!film.paused) opening.dataset.playing = '';
+    });
+    opening.addEventListener('pointerleave', stopFoil);
+    opening.addEventListener('pointercancel', stopFoil);
+    window.addEventListener('pagehide', stopFoil);
+    quiet.addEventListener('change', stopFoil);
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+.room-orbit {
+  position:absolute;
+  inset:0;
+  visibility:hidden;
+  overflow:hidden;
+  pointer-events:none;
+  isolation:isolate;
+}
+.hero-sticky:has(> .skills-room[data-transport]) > .ip-stage {opacity:1!important;}
+.hero-sticky:has(> .skills-room[data-transport]) .ip-stage .ip-optics {
+  transform:translate3d(0,var(--about-lens-y,0),0);
+  opacity:var(--about-lens-opacity,1);
+}
+.hero-sticky .visual-stage.skills-room[data-transport] {background:transparent;}
+.room-orbit[data-running],.skills-room[data-orbit-ready] .room-orbit {visibility:visible;}
+.room-orbit::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#08090b;
+  opacity:var(--orbit-blackout,0);
+}
+.room-orbit-floor,.room-orbit-flare,.room-orbit-beam,.room-orbit-ignition,.room-orbit-reflections,
+.room-orbit-cubes,.room-orbit-ice,.room-orbit-reflection,.room-orbit-contact {position:absolute;}
+.room-orbit-flare,.room-orbit-reflections,.room-orbit-cubes {inset:0;}
+.room-orbit-floor {
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+  -webkit-mask-image:var(--room-mask);
+  mask-image:var(--room-mask);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+.room-orbit-flare,.room-orbit-ignition {mix-blend-mode:screen;}
+.room-orbit-flare::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:var(--pool-light,0);
+  background:
+    radial-gradient(ellipse var(--pool-width,24%) 4.4% at var(--ray-x,70%) var(--ray-y,58%),
+      #ffe0bc6e,#c8793944 34%,transparent 94%),
+    radial-gradient(ellipse calc(var(--pool-width,24%) * 1.1) 15% at var(--ray-x,70%) var(--ray-y,58%),
+      #d787442b,transparent 94%);
+}
+.room-orbit-ignition {
+  background:
+    radial-gradient(ellipse 19% 42% at 50% 12%,#fff1cfcc,#ffc36e5e 47%,transparent 100%),
+    radial-gradient(ellipse 48% 76% at 50% 10%,#ed8a373c,transparent 98%);
+  filter:blur(5px);
+}
+.room-orbit-beam {
+  transform-origin:left center;
+  filter:blur(9px);
+}
+.room-orbit-beam::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 48%,100% 0,100% 100%,0 52%);
+  background:linear-gradient(0deg,transparent 3%,#f5ab6226 29%,#ffdbab62 50%,#f5ab6226 71%,transparent 97%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 var(--cone-core,72%),transparent var(--cone-tip,100%));
+  mask-image:linear-gradient(90deg,#000 0%,#000 var(--cone-core,72%),transparent var(--cone-tip,100%));
+}
+.room-orbit-ice {
+  background:var(--ice-art) center /100% 100% no-repeat;
+  filter:brightness(var(--ice-value,1));
+  transform-origin:center bottom;
+  isolation:isolate;
+}
+.room-orbit-ice::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 64% 33% at var(--lit-edge,50%) 0%,#fff1c98c,transparent 90%),
+    linear-gradient(180deg,#ffc27664 0%,#ca6d2733 12%,transparent 25%);
+  -webkit-mask:var(--ice-art) center /100% 100% no-repeat;
+  mask:var(--ice-art) center /100% 100% no-repeat;
+  mix-blend-mode:screen;
+  opacity:var(--ice-warmth,0);
+}
+.room-orbit-reflection {
+  overflow:hidden;
+  transform-origin:center top;
+  filter:blur(2.6px);
+  -webkit-mask-image:linear-gradient(#000d 0%,#0008 12%,#0004 26%,#0001 49%,transparent 89%);
+  mask-image:linear-gradient(#000d 0%,#0008 12%,#0004 26%,#0001 49%,transparent 89%);
+  mix-blend-mode:screen;
+}
+.room-orbit-reflection::before,.room-orbit-reflection::after,.room-orbit-contact::after {
+  content:"";
+  position:absolute;
+  inset:0;
+}
+.room-orbit-reflection::before {
+  background:var(--ice-art) center /100% 100% no-repeat;
+  transform:scaleY(-1);
+}
+.room-orbit-reflection::after {
+  background:radial-gradient(ellipse at 50% 0%,#ef945d,transparent 55%);
+  opacity:var(--reflection-warmth,0);
+}
+.room-orbit-contact {
+  background:radial-gradient(ellipse 48% 31% at 50% 40%,#020101f2 11%,#080302c8 39%,transparent 100%);
+}
+.room-orbit-contact::after {
+  background:radial-gradient(ellipse 45% 19% at 50% 72%,#ffb572,transparent);
+  opacity:var(--contact-amber,0);
+}

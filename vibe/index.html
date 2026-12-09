@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <title>Vibe Coding · Fan Wenbo</title>
+  <link rel="stylesheet" href="./vibe.css">
+  <link rel="stylesheet" href="./cockpit.css">
+  <link rel="stylesheet" href="./vibe-deck.css" media="screen">
+  <script src="./草稿素材/task-deliverables.js" defer></script>
+  <script src="./vibe.js" defer></script>
+  <script src="./packaging-demo.js" defer></script>
+  <script src="./vibe-transition.js" defer></script>
+  <script src="./vibe-deck.js" defer></script>
+  <script src="./草稿素材/字样/manifest.js?v=canva-19" defer></script>
+  <script src="./lettering.js" defer></script>
+  <script src="./草稿素材/英文玻璃.js" defer></script>
+  <script src="./vibe-glass.js" defer></script>
+  <link rel="stylesheet" href="/vibe/portfolio-chapter-return.css?v=abfd338b72">
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="mast">
+      <div class="vibe-site-identity">
+        <a class="portfolio-chapter-return" href="/?return=portfolio&amp;work=work-vibe"><span aria-hidden="true">←</span>返回精选作品</a>
+        <a class="signature" href="#top" lang="en"><span data-glass-word="signature">Fan Wenbo</span></a>
+      </div>
+      <nav aria-label="板块导航"><a href="#cockpit">驾驶舱</a><a href="#booth">展位工作室</a><a href="#zhexu">折序</a></nav>
+    </header>
+    <main>
+      <div data-scene="top">
+      <section class="intro" aria-labelledby="vibe-title">
+        <div class="intro-copy">
+          <h1 id="vibe-title" lang="en" data-glass-word="title">Vibe Coding</h1>
+          <p>当自然语言成为开发的入口，团队就有了为自己设计软件的能力。业务中的难题决定开发方向，人与 AI 协作完成原型，使用者的反馈推动迭代。工具由此贴近每个岗位，也能随组织的需要一起改变。</p>
+        </div>
+        <a class="intro-next" href="#cockpit"><span>创意生产驾驶舱</span><span aria-hidden="true">↓</span></a>
+      </section>
+      </div>
+
+      <div data-scene="cockpit">
+      <section id="cockpit" class="workflow-studio" aria-labelledby="cockpit-title">
+        <header class="wf-heading">
+          <div><h2 id="cockpit-title">创意生产驾驶舱</h2><p>用途跟着任务走，交图时能对照最初的需求。</p></div>
+          <div class="wf-metric"><strong>近 <b>4</b> 倍</strong><span>团队人效提升 · 作者估算</span></div>
+        </header>
+        <div class="wf-bench" data-state="request">
+          <figure class="wf-stage">
+            <div class="wf-board">
+              <div class="wf-art" data-format="banner">
+                <img width="1200" height="675" alt="电商横幅构图，树桩小屋正面与拼豆细节">
+              </div>
+              <div class="wf-art" data-format="cover" hidden>
+                <img width="960" height="1200" alt="包装封面构图，竖幅保留树桩小屋主体与桌面环境">
+              </div>
+            </div>
+            <figcaption><span>树桩小屋 · 桌面场景图</span><span class="wf-size" data-format="banner">1200 × 675 px</span><span class="wf-size" data-format="cover" hidden>960 × 1200 px</span></figcaption>
+          </figure>
+          <div class="wf-ticket">
+            <div class="wf-ticket-top"><span>任务示例</span><span aria-hidden="true" class="wf-signal"></span></div>
+            <ol class="wf-progress" aria-label="任务进度">
+              <li aria-current="step">需求</li><li>派单</li><li>回图</li>
+            </ol>
+            <fieldset class="wf-choices" id="wf-choices">
+              <legend>选择交付用途</legend>
+              <label><input type="radio" name="wf-format" value="banner" required><span>电商横幅</span><small>16:9</small></label>
+              <label><input type="radio" name="wf-format" value="cover" required><span>包装封面</span><small>4:5</small></label>
+            </fieldset>
+            <div class="wf-record" id="wf-record" hidden>
+              <p class="wf-status" role="status"><span data-step="assign" hidden>已派单</span><span data-step="deliver" hidden>已回图</span></p>
+              <dl><div><dt>交付用途</dt><dd><span data-format="banner">电商横幅</span><span data-format="cover" hidden>包装封面</span></dd></div>
+                <div><dt>负责人</dt><dd>视觉设计师</dd></div></dl>
+            </div>
+            <div class="wf-actions">
+              <button class="wf-primary" id="wf-dispatch" type="button" disabled>派单给设计师<span aria-hidden="true">→</span></button>
+              <button class="wf-primary" id="wf-deliver" type="button" hidden>模拟回图<span aria-hidden="true">→</span></button>
+              <a class="wf-primary" id="wf-asset" download="树桩小屋-电商横幅-1200x675.jpg" hidden>下载交付图<span aria-hidden="true">↓</span></a>
+              <button class="wf-reset" id="wf-reset" type="button" hidden>重新试用</button>
+            </div>
+          </div>
+        </div>
+        <details class="wf-logic">
+          <summary>设计逻辑</summary>
+          <div class="wf-map" aria-label="一张任务单串起三个交接问题">
+            <p>一张任务单</p>
+            <dl><div><dt>要不要做？</dt><dd>销售写明用途与交付要求，主管先审批。</dd></div>
+              <div><dt>谁来做？</dt><dd>我按已批需求派单，设计师接手就能看到原始要求。</dd></div>
+              <div><dt>做对了吗？</dt><dd>交付图和销售反馈挂回原单，复盘时能逐项对照。</dd></div></dl>
+          </div>
+        </details>
+      </section>
+      </div>
+
+      <section id="tools" aria-label="设计工具" class="tools">
+        <div data-scene="booth">
+        <article class="tool booth-tool" id="booth" aria-labelledby="booth-title">
+          <header class="tool-heading">
+            <div><h2 id="booth-title">展位工作室</h2><p>组装一个 6 × 4 米的豆咔体验展位。</p></div>
+            <div class="asset-actions">
+              <button type="button" data-image="./草稿素材/dooka-booth-editor.webp" data-caption="展位工作室 · 豆咔空间搭建稿（34 个部件）">搭建稿</button>
+              <a href="./草稿素材/豆咔展位模型.zip" download>下载模型</a>
+            </div>
+          </header>
+          <figure class="booth-comparison">
+            <div class="booth-frame" style="--split:0%">
+              <img loading="lazy" class="booth-image" id="booth-layout" src="./草稿素材/dooka-booth-finish.webp" width="1560" height="1040" alt="豆咔展位方案，含入口门楼、陈列墙和体验桌">
+              <img loading="lazy" class="booth-image booth-edit" src="./草稿素材/dooka-booth-shell.webp" width="1560" height="1040" alt="同机位的空展位">
+              <i class="handle" aria-hidden="true" hidden></i>
+            </div>
+            <figcaption class="booth-controls">
+              <div class="layout-switches" role="group" aria-label="选择展位分区">
+                <label><input type="checkbox" value="1" checked>品牌入口</label>
+                <label><input type="checkbox" value="2" checked>陈列墙</label>
+                <label><input type="checkbox" value="4" checked>体验桌</label>
+              </div>
+              <div class="booth-compare"><label for="booth-range">拖动对比 ↔</label><input type="range" id="booth-range" min="0" max="100" value="0" aria-label="比较当前布置和空场" aria-valuetext="当前布置"></div>
+            </figcaption>
+          </figure>
+        </article>
+        </div>
+        <div data-scene="zhexu">
+        <article class="tool packaging-tool" id="zhexu" aria-labelledby="zhexu-title">
+          <header class="tool-heading"><div><h2 id="zhexu-title">折序 · 包装工作台</h2><p>打样前，先看盒子怎么开、纸面怎么反光。</p></div></header>
+          <packaging-demo></packaging-demo>
+        </article>
+        <footer><span lang="en" data-glass-word="signature">Fan Wenbo</span><a href="#top">回到顶部 ↑</a></footer>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="image-view" aria-labelledby="image-caption"><div class="dialog-bar"><strong id="image-caption"></strong><button type="button" id="close-view" aria-label="关闭大图">关闭 ×</button></div><div class="image-scroll" tabindex="0" aria-label="大图，可左右滚动"><img id="large-image" alt=""></div></dialog>
+</body>
+</html>

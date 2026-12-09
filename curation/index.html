@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <title>策展与活动 · Fan Wenbo</title>
+  <link rel="icon" href="data:,">
+  <script>
+    const anchor = location.hash;
+    const entry = /^#entry-(dali|morandi|forum)$/.exec(anchor);
+    if (entry || !anchor || anchor === '#brand-curation' || anchor === '#exhibitions') {
+      const target = entry ? '#' + entry[1] : anchor === '#exhibitions' ? anchor : '';
+      location.replace('foyer.html' + location.search + target);
+    }
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=foyer.html"></noscript>
+  <link rel="stylesheet" href="edition.css?v=photo-corners-1">
+  <link rel="stylesheet" href="assets/forum/type/lettering.css?v=forum-type-4">
+  <link rel="stylesheet" href="catalogue.css?v=forum-cover-hd">
+  <script defer src="edition.js?v=forum-cover-hd"></script>
+</head>
+<body class="catalogue">
+  <header class="cover-mast">
+    <h1><span class="curation-name"><span>策展</span><span>与</span><span>活动</span></span></h1>
+    <span class="signature" lang="en">Fan Wenbo</span>
+  </header>
+  <main class="projects" aria-label="策展与活动项目">
+    <article id="entry-dali">
+      <a class="entry entry-dali" href="dali.html#stop-1" aria-labelledby="dali-name" aria-describedby="dali-role">
+        <div class="entry-copy">
+          <p class="entry-meta"><time>2019</time><span>版画展</span></p>
+          <h2 id="dali-name"><span class="lead-in">达利的</span>《神曲》</h2>
+          <p class="entry-role" id="dali-role">策展人：范文博、华兴</p>
+          <span class="enter">走进展厅 <i aria-hidden="true">↗</i></span>
+        </div>
+        <figure class="main-image"><img src="assets/dali/purgatorio-front-327116bf.webp" width="1254" height="417" alt="灰蓝展墙前，版画在观众的视线高度水平展开" fetchpriority="high"><figcaption>北京山水美术馆</figcaption></figure>
+        <figure class="secondary-image"><img src="assets/dali/inferno-visitor-b39e20ae.webp" width="1536" height="1024" alt="红色展墙上依次排列的版画"><figcaption>《地狱篇》展墙</figcaption></figure>
+      </a>
+    </article>
+    <article id="entry-morandi">
+      <a class="entry entry-morandi" href="morandi.html" aria-labelledby="morandi-name" aria-describedby="morandi-role">
+        <div class="entry-copy">
+          <p class="entry-meta"><time>2019</time><span>儿童美育展</span></p>
+          <h2 id="morandi-name"><img class="type-art" src="assets/type/morandi-title.png" width="480" height="96" alt="莫兰迪与我"></h2>
+          <p class="entry-role" id="morandi-role">北京场活动策展<span>范文博、吕晨</span></p>
+          <span class="enter">走进展厅 <i aria-hidden="true">↗</i></span>
+        </div>
+        <figure class="secondary-image"><img src="assets/morandi/poster.webp" alt="《莫兰迪与我》主海报，水彩瓶罐与手写签名"><figcaption>展览主海报</figcaption></figure>
+        <figure class="main-image"><img src="assets/morandi/look.webp" width="3200" height="2133" alt="女孩举手指向画框里的静物，身旁的观众也在看画"><figcaption>活动现场</figcaption></figure>
+      </a>
+    </article>
+    <article id="entry-forum">
+      <a class="entry entry-forum" href="forum.html" aria-labelledby="forum-name" aria-describedby="forum-role">
+        <div class="entry-copy">
+          <p class="entry-meta"><time>2021</time><span>论坛</span></p>
+          <h2 id="forum-name">清华美育<br><span>论坛</span></h2>
+          <p class="entry-role" id="forum-role"><span class="forum-ink ink-role">活动策划、视觉设计</span><span class="forum-ink ink-name">范文博</span></p>
+          <span class="enter">走进会场 <i aria-hidden="true">↗</i></span>
+        </div>
+        <figure class="secondary-image"><img src="assets/forum/main-screen.webp" width="3200" height="2400" alt="讲者站在会场紫色舞台主屏前" loading="lazy"><figcaption>会场主屏</figcaption></figure>
+        <figure class="main-image"><img src="assets/forum/materials/forum-poster-hd.webp" width="3392" height="3008" alt="论坛主视觉原稿，浅色底上写着「美育让教育更美好」，左上角并列两组机构标识" loading="lazy"><figcaption>论坛主视觉</figcaption></figure>
+      </a>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* A spatial view sits exactly over its source photograph; controls stay above both. */
+.venue-depth-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.venue-depth-photo[data-ready] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .venue-depth-photo { display: none; transition: none; }
+}

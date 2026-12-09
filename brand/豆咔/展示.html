@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>豆咔 · DOO CRAFTS ｜ 范文博作品集</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { background: #000; color-scheme: dark; }
+    body {
+      margin: 0;
+      height: 100vh;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      background: #000;
+      color: #eee;
+      font: 14px/1.4 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    main {
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+    }
+    main::-webkit-scrollbar { display: none; }
+    figure {
+      margin: 0;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    figure.light { background: #fff; }
+    .art { display: contents; }
+    .art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      cursor: zoom-in;
+    }
+    .art:focus-visible img { outline: 2px solid #74e5df; outline-offset: -3px; }
+    nav {
+      min-height: 48px;
+      padding: 0 max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #000;
+    }
+    nav a, button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: inherit;
+      font: inherit;
+      text-decoration: none;
+    }
+    nav a { gap: 8px; }
+    .pager { display: flex; align-items: center; gap: 4px; }
+    button { min-width: 44px; justify-content: center; background: transparent; border: 0; cursor: pointer; font-size: 20px; }
+    button:disabled { opacity: .28; cursor: default; }
+    output { color: #ccc; font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .1em; }
+    .mobile-hint { display: none; color: #aaa; font-size: 12px; }
+    @media (max-width: 700px) and (orientation: portrait) {
+      main { scroll-snap-type: none; }
+      figure { height: auto; }
+      .art img { height: auto; }
+      .pager { display: none; }
+      .mobile-hint { display: inline; }
+    }
+  </style>
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body>
+  <main aria-label="豆咔品牌形象与识别" tabindex="0">
+    <figure><a class="art" href="展示页/14.png"><img src="展示页/14.png" width="1920" height="1080" alt="豆咔，让喜欢有形状。黑色底面中央是青色的烁仔表情。"></a></figure>
+    <figure><a class="art" href="展示页/15.png"><img src="展示页/15.png" width="1920" height="1080" alt="品牌介绍。DOO CRAFTS 豆咔，面向年轻一代的拼豆创作品牌。"></a></figure>
+    <figure class="light"><a class="art" href="展示页/16.png"><img src="展示页/16.png" width="1920" height="1080" alt="豆咔中英文字标的制图网格、三张拼豆海报与轮廓徽章。"></a></figure>
+    <figure><a class="art" href="展示页/17.png"><img src="展示页/17.png" width="1920" height="1080" alt="烁仔 SHINEY 角色设定，展示面部、服饰、像素造型和多角度视图。"></a></figure>
+    <figure class="light"><a class="art" href="展示页/18.png"><img src="展示页/18.png" width="1920" height="1080" alt="应用示例。豆咔识别在挂证、杯子、帽子、卡片与手提袋上的应用。"></a></figure>
+  </main>
+  <nav aria-label="作品导航">
+    <a href="/?return=brand#work-dooka"><span aria-hidden="true">←</span> 品牌形象与识别</a>
+    <span class="mobile-hint">轻点看原图</span>
+    <div class="pager">
+      <button type="button" id="prev" aria-label="上一页" disabled>↑</button>
+      <output aria-label="当前页">1 / 5</output>
+      <button type="button" id="next" aria-label="下一页">↓</button>
+    </div>
+  </nav>
+  <script>
+    const deck = document.querySelector("main");
+    const slides = Array.from(deck.querySelectorAll("figure"));
+    const previous = document.getElementById("prev");
+    const next = document.getElementById("next");
+    const counter = document.querySelector("output");
+    const portrait = matchMedia("(max-width: 700px) and (orientation: portrait)");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    function currentPage() {
+      return Math.min(slides.length - 1, Math.round(deck.scrollTop / deck.clientHeight));
+    }
+    function updateControls() {
+      const index = currentPage();
+      counter.textContent = (index + 1) + " / " + slides.length;
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    }
+    function goTo(index) {
+      const slide = slides[Math.max(0, Math.min(slides.length - 1, index))];
+      slide.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
+    }
+    previous.addEventListener("click", () => goTo(currentPage() - 1));
+    next.addEventListener("click", () => goTo(currentPage() + 1));
+    deck.addEventListener("scroll", updateControls, { passive: true });
+    window.addEventListener("resize", updateControls);
+    document.addEventListener("keydown", event => {
+      if (portrait.matches || event.altKey || event.ctrlKey || event.metaKey) return;
+      const index = currentPage();
+      const pages = { ArrowUp: index - 1, ArrowLeft: index - 1, PageUp: index - 1,
+        ArrowDown: index + 1, ArrowRight: index + 1, PageDown: index + 1,
+        Home: 0, End: slides.length - 1 };
+      if (!(event.key in pages)) return;
+      event.preventDefault();
+      goTo(pages[event.key]);
+    });
+    updateControls();
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* The masks are printed lines from the portfolio’s FuChen typesetting sheet.
+   The HTML underneath remains selectable and supplies the accessible name. */
+.forum-ink { display:inline-block; }
+@supports (mask-image:linear-gradient(black,black)) or (-webkit-mask-image:linear-gradient(black,black)) {
+  .forum-ink {
+    position:relative; width:var(--ink-width); height:1.16667em;
+    vertical-align:-.19444em; white-space:nowrap; letter-spacing:0;
+    -webkit-text-fill-color:transparent;
+  }
+  .forum-ink::after {
+    content:""; position:absolute; inset:0; background:currentColor;
+    -webkit-mask:var(--ink-image) center / contain no-repeat;
+    mask:var(--ink-image) center / contain no-repeat;
+  }
+  .theme-first { --ink-width:5.00000em; --ink-image:url("theme-first.png"); }
+  .theme-last { --ink-width:3.00000em; --ink-image:url("theme-last.png"); }
+  .campus-label { --ink-width:4.00000em; --ink-image:url("entrance.png"); }
+  .ink-name { --ink-width:3.00000em; --ink-image:url("name.png"); }
+  .ink-subtitle { --ink-width:9.00000em; --ink-image:url("subtitle.png"); }
+  .ink-event-name { --ink-width:15.44444em; --ink-image:url("event-name.png"); }
+  .ink-event-short { --ink-width:6.00000em; --ink-image:url("event-short.png"); }
+  .ink-dates { --ink-width:8.56944em; --ink-image:url("dates.png"); }
+  .ink-venue { --ink-width:11.29861em; --ink-image:url("venue.png"); }
+  .ink-role { --ink-width:9.00000em; --ink-image:url("full-role.png"); }
+  .ink-materials { --ink-width:4em; --ink-image:url("materials-title.png"); }
+  .ink-enter { --ink-width:4.00000em; --ink-image:url("enter.png"); }
+  .ink-main-screen { --ink-width:4.00000em; --ink-image:url("main-screen.png"); }
+  .ink-feng-host { --ink-width:10em; --ink-image:url("feng-host.png"); }
+  .ink-zhen-talk { --ink-width:4em; --ink-image:url("zhen-talk.png"); }
+  .ink-guest { --ink-width:4.00000em; --ink-image:url("guest.png"); }
+  .ink-audience { --ink-width:3.00000em; --ink-image:url("audience.png"); }
+  .ink-ma-academy { --ink-width:10em; --ink-image:url("ma-academy.png"); }
+  .ink-ma-office { --ink-width:4em; --ink-image:url("ma-office.png"); }
+  .ink-ma-address { --ink-width:4.00000em; --ink-image:url("ma-address.png"); }
+  .ink-closing { --ink-width:4.00000em; --ink-image:url("closing.png"); }
+}
+@media (forced-colors:active) {
+  .forum-ink {
+    width:auto; height:auto; -webkit-text-fill-color:currentColor;
+  }
+  .forum-ink::after { display:none; }
+}

@@ -1,0 +1,81 @@
+#home:has(> .hero-sticky[data-scene="2"]) {--stage-height:100svh;}
+.hero-sticky[data-scene="2"] {background:#08090b;}
+#home:has(> .hero-sticky[data-scene="2"]) + #works {
+  background-image:linear-gradient(to bottom,#08090b,#080f20 clamp(140px,27svh,250px));
+}
+.hero-sticky .visual-stage.skills-room {inset:0;overflow:hidden;background:#08090b;transition:none;pointer-events:none;}
+.skills-room::before,.skills-room::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+/* Extend the room independently of the moving shot using its quiet left wall
+   and floor. Keep the floor light on the same horizon as the parked artwork. */
+.skills-room::before {
+  background:
+    radial-gradient(ellipse 60% 64% at 88% calc(var(--room-horizon,65%) - 28%),#60381928,transparent 78%),
+    radial-gradient(ellipse 49% 26% at 79% calc(var(--room-horizon,65%) + 9%),#457aa423,transparent 78%),
+    radial-gradient(ellipse 88% 22% at 67% var(--room-horizon,65%),#995b2c2b,transparent 84%),
+    url("/media/skills-room-stage.webp") left var(--room-wall-top,0px) / 228% var(--room-wall-height,100%) no-repeat;
+}
+.skills-room::after {
+  background:linear-gradient(180deg,transparent 84%,#08090b);
+}
+.skills-room[data-transport]::before,.skills-room[data-transport]::after {
+  opacity:0;
+}
+.skills-room-plane {
+  position:absolute;isolation:isolate;width:100%;aspect-ratio:16/9;left:0;top:0;
+}
+.skills-room-plane img {
+  display:block;width:100%;height:100%;max-width:none;object-fit:fill;
+}
+.skills-room-plane img {
+  --default-room-mask:linear-gradient(transparent,#000 2.4%,#000 89%,transparent);
+  -webkit-mask-image:var(--room-mask,var(--default-room-mask));
+  mask-image:var(--room-mask,var(--default-room-mask));
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+.skills-room-light, .skills-room-light::after {
+  background-image:var(--skill-artwork,none);
+  background-size:700% 300%;
+  background-position:var(--tile-x,0%) 50%;
+  background-repeat:no-repeat;
+}
+.skills-room-light::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-position-y:var(--view-row,50%);
+  opacity:var(--view-weight,0);
+}
+.skills-room[data-poster-fallback] .skills-room-light {visibility:hidden;}
+.skills-room-light {
+  position:absolute;
+  pointer-events:none;
+  width:26.6666666667%;
+  height:23.7037037037%;
+  opacity:0;
+  transition:opacity .16s ease-out;
+}
+.skills-room[data-interactive] .skills-room-light[data-active] {
+  opacity:var(--emission,1);
+  transition-duration:.085s;
+}
+.hero-sticky[data-scene="2"] .hero-footer {background:linear-gradient(transparent,#03050890);}
+@media(prefers-reduced-motion:reduce){.skills-room-light{transition:none;}}
+
+/* Keep the existing experience scroller below the registered ice artwork. */
+@media (orientation:portrait) {
+  .hero-sticky .experience-copy {
+    top:min(46svh,calc(100svh - 290px));
+  }
+}
+
+.skills-room[data-transport] {opacity:1!important;}
+.skills-room[data-transport] .skills-room-plane {visibility:hidden;}
+.skills-room[data-orbit-ready]::before,
+.skills-room[data-orbit-ready]::after,
+.skills-room[data-orbit-ready] .skills-room-plane > img {opacity:0;}

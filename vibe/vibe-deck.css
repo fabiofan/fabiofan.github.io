@@ -1,0 +1,51 @@
+.vibe-deck,
+.vibe-deck body {
+  overflow: hidden;
+  scroll-behavior: auto;
+  scroll-padding: 0;
+}
+.vibe-deck .page {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.vibe-deck main {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.vibe-deck [data-scene] {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  background: #121315;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #53504b transparent;
+}
+.vibe-deck [data-scene].scene-current,
+.vibe-deck [data-scene].scene-leaving {display: flex}
+.vibe-deck [data-scene] > * {flex: none}
+.vibe-deck [data-scene] > :first-child {margin-block-start: auto}
+.vibe-deck [data-scene] > :last-child {margin-block-end: auto}
+.vibe-deck .intro {min-height: 100%; border-bottom: 0}
+.vibe-deck .tool {margin: 0; padding-block: clamp(18px, 3vh, 38px)}
+.vibe-deck .scene-leaving {pointer-events: none}
+.vibe-deck .mast nav a[aria-current="page"] {color: var(--ink); text-decoration: underline; text-underline-offset: .4em}
+.vibe-deck [tabindex="-1"]:focus {outline: none}
+
+/* On laptops, keep the complete default example in the still frame.
+   Expanding the process map can still make that scene scroll naturally. */
+@media (min-width: 851px) and (min-height: 600px) and (max-height: 900px) {
+  .vibe-deck .workflow-studio,
+  .vibe-deck .tool {padding-block: 12px}
+  .vibe-deck .wf-heading,
+  .vibe-deck .tool-heading {margin-bottom: 12px}
+  .vibe-deck .wf-board {max-height: calc(100dvh - 330px)}
+  .vibe-deck .booth-tool {width: min(100%, calc(186dvh - 420px)); margin-inline: auto}
+  .vibe-deck .packaging-tool {--paper-stage-limit: max(180px, calc(100dvh - 445px))}
+}

@@ -1,0 +1,43 @@
+/* Optional local face for plain text and newly edited copy. */
+@font-face {
+  font-family: "Portfolio FuChen";
+  src: local("字由拂尘"), local("HelloFont FuChen"), local("HelloFontFuChen");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+31C0-31EF, U+3400-4DBF,
+    U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF01-FF60,
+    U+FFE0-FFE6, U+20000-2FA1F, U+30000-323AF;
+}
+
+body {font-family: "Portfolio FuChen", Arial, "Microsoft YaHei", sans-serif;}
+
+.project-dialog .project-title {font-family: "Portfolio FuChen", var(--font-sans);}
+
+fu-run.fu-run, fu-phrase.fu-phrase { display: inline; }
+
+fu-phrase.fu-phrase {
+  background: linear-gradient(currentColor, currentColor) left center / 100% 1em no-repeat;
+  -webkit-text-fill-color: transparent;
+  -webkit-mask: var(--fu-image) left center / 100% 1em no-repeat;
+  mask: var(--fu-image) left center / 100% 1em no-repeat;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+  text-spacing-trim: space-all;
+}
+
+fu-phrase.fu-phrase[data-fu-selection] {
+  background: transparent;
+  -webkit-mask: none;
+  mask: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+@media print, (forced-colors: active) {
+  fu-phrase.fu-phrase {
+    background: transparent;
+    -webkit-mask: none;
+    mask: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

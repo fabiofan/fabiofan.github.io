@@ -1,0 +1,255 @@
+#viewport { touch-action: none; perspective-origin: 50% 50%; background: #100c0d; }
+#world .gallery-plane { position: absolute; top: 0; left: 0; transform-origin: 0 0; pointer-events: none; }
+.artwork img { display: block; width: 100%; height: 100%; }
+/* The sampled aisle and the live world have the same optical centre. The
+   filmed layer leaves the real gallery controls, captions and input in front. */
+.entrance-film {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  z-index: 1; pointer-events: none; opacity: 0;
+}
+.entrance-film.on-screen { opacity: 1; }
+/* The grazing light picks out the upper plane of the charcoal plinths. */
+.stone-front, .stone-right, .stone-left, .stone-back, .stone-top {
+  background: linear-gradient(116deg, #ffffff06, transparent 48%, #130e0b15), var(--stone-face, #45413d);
+}
+.mount-underedge { background: #141719ae; filter: blur(1.4px); }
+.mount-slab-front { --slab-light: linear-gradient(107deg, #27364326, #74889719); }
+.mount-slab-left, .mount-slab-back { --slab-light: linear-gradient(98deg, #18283159, #2c3c4548); }
+.mount-slab-right { --slab-light: linear-gradient(110deg, #7287992e, #495f7124); }
+.mount-slab-top { --slab-light: linear-gradient(108deg, #aabac163, #d2dddf87); }
+.mount-slab-top, .mount-slab-front, .mount-slab-left, .mount-slab-right, .mount-slab-back {
+  /* Crop a clean 88 × 144 sample of the original blue-grey support for each face. */
+  background-color: #5a6b79;
+  background-image: var(--slab-light), url("assets/sculpture-3.webp");
+  background-size: 100% 100%, 527.27% 747.22%;
+  background-position: center, 54.26% 96.78%;
+  background-repeat: no-repeat;
+}
+.mount-pin-front { background: #586c79; }
+.mount-pin-left, .mount-pin-back { background: #45565e; }
+.mount-pin-right { background: linear-gradient(90deg, #5c707a, #50616d); }
+.mount-pin-top { background: #768895; }
+.clay-facet {
+  background: url("assets/sculpture-2.webp") var(--clay-uv) / 672px 850px no-repeat,
+    #423834 url("assets/sculpture-2.webp") var(--clay-fill) / 1493.33px 2500px no-repeat;
+}
+.clay-return {
+  background: #d6cfca url("assets/sculpture-2.webp") var(--clay-uv) / 672px 850px no-repeat;
+  background-blend-mode: multiply;
+}
+.stone-shadow { background: radial-gradient(ellipse, #120f0ed6 4%, #17151366 37%, transparent 69%); }
+.stone-rim { width: 100%; height: 100%; background: rgb(13 11 10 / 78%); }
+.object-contact-cast { overflow: hidden; }
+.stone-penumbra { position: absolute; inset: 0; filter: blur(8px); opacity: .18; }
+.stone-penumbra img {
+  position: absolute;
+  transform-origin: 50% 100%;
+  filter: brightness(0);
+  mask-image: linear-gradient(to top, #000 9%, #0009 36%, transparent 84%);
+}
+.wall-work img {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+}
+.wall-frame-side { background: linear-gradient(90deg, #30251e, #544233 18%, #352a21 67%, #251d17); }
+.wall-frame-cap { background: linear-gradient(0deg, #32281f, #65503a 88%, #8c7455); }
+.framed-oil { box-shadow: 4px 9px 13px 2px #210e0d99; }
+.classical-oil > img { height: 100%; object-fit: cover; }
+/* The corners, cove and gilt beads come from the photographed walnut painting.
+   The center slice is empty so the full painted field meets the sight edge. */
+.classical-oil::before {
+  content: "";
+  position: absolute;
+  inset: calc(0px - var(--moulding));
+  border: var(--moulding) solid #3b2820;
+  border-image: url("assets/oil-2.webp") 213 221 247 215 / 1 / 0 stretch;
+  box-shadow: 6px 12px 17px 2px #170b09a1;
+}
+.classical-oil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-shadow: inset 2px 4px 5px #28190e78;
+}
+/* There is a single angled window at the original image edge. All mat and
+   moulding dimensions extend out from that edge. The actual photographed
+   oil frames have their own moulding and receive neither a mat nor a frame. */
+.mounted-paper::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * (var(--moulding) + var(--mat))) calc(-1 * (var(--moulding) + var(--mat))) calc(-1 * (var(--moulding) + var(--lower-mat)));
+  border: var(--moulding) ridge #66553e;
+  border-image-source: url("assets/cassetta.webp");
+  border-image-slice: 221 218 224 219;
+  border-image-width: 1;
+  border-image-repeat: round;
+  background: linear-gradient(125deg, #eee7d9 36%, #dfd5c5);
+  box-shadow: inset 0 0 0 2px #8e7650, inset 2px 4px 5px #33271940,
+    4px 9px 13px 2px #210e0d99;
+}
+.mounted-paper::after {
+  content: "";
+  position: absolute;
+  inset: -2.5px;
+  border: 2.5px solid;
+  border-color: #a59987 #d5cabb #fff9ef #b9af9b;
+}
+.table-sheet img { background: #e7e1d4; }
+.table-sheet {
+  outline: 2.4px solid #e1dbce;
+  box-shadow: 0 0 0 2.7px #484035, var(--paper-shadow-x) var(--paper-shadow-y) 2px 2.8px #211b169c,
+    var(--paper-shadow-x) var(--paper-shadow-y) 5px 2.5px #241c173b;
+}
+.table-top {
+  overflow: hidden;
+  background-color: #493529;
+  background-image: linear-gradient(180deg, #21191b24, #25171317 63%, #3c241f30),
+    url("assets/walnut-grain.webp");
+  background-size: cover, 33.333333% auto;
+  background-position: center, left 51%;
+  box-shadow: inset 0 1.2px 1.2px #f7d9ad66, inset 0 -2.4px 2px #1713116b;
+}
+/* Three joined leaves keep the photographic fibres at timber scale. The middle
+   leaf uses a different cut from the same walnut. */
+.table-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 33.333333%;
+  background-image: linear-gradient(180deg, #21191b24, #25171317 63%, #3c241f30),
+    url("assets/walnut-grain.webp");
+  background-size: cover, 100% auto;
+  background-position: center, left 12%;
+  transform: scaleX(-1);
+  box-shadow: inset .9px 0 0 #1a130f55, inset -.9px 0 0 #1a130f55;
+}
+.table-light-spread, .table-light-sheen {
+  position: absolute;
+  pointer-events: none;
+}
+.table-light-spread {
+  width: 45%;
+  height: 198%;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(ellipse closest-side, #e7c5991f, #dcc09911 48%, transparent);
+}
+.table-light-sheen {
+  top: 0;
+  left: 0;
+  width: 24%;
+  height: 90%;
+  background: radial-gradient(ellipse closest-side, #ffe4bc1c, #f2d3a90b 43%, transparent);
+}
+.table-front, .table-back, .table-left, .table-right {
+  background-color: #38271e;
+  background-image: linear-gradient(to bottom, #24160b0f, #21191321 63%, #170f0b64),
+    url("assets/walnut-grain.webp");
+  background-size: cover, 33.333333% auto;
+  background-position: center, left 68%;
+  box-shadow: inset 0 1.8px 1.1px #d4b1888a, inset 0 -1.6px 1.2px #2014109c;
+}
+.table-left, .table-right {
+  background-image: linear-gradient(115deg, #21171329, #24161053), url("assets/walnut-grain.webp");
+  background-size: cover, 100% auto;
+  background-position: center, 27% 21%;
+}
+.table-leg-front, .table-leg-back, .table-leg-left, .table-leg-right, .table-leg-top,
+.table-rail-front, .table-rail-back, .table-rail-left, .table-rail-right, .table-rail-top {
+  background: linear-gradient(112deg, #322c29, #292422 58%, #231e1c);
+}
+
+/* Glazed print cases have a separate tray, clear walls and a polished lid. */
+#world [class*="vitrine-"] { pointer-events: none; }
+.vitrine-contact { background: #1a130e99; filter: blur(2px); }
+.vitrine-base-front, .vitrine-base-back, .vitrine-base-left, .vitrine-base-right {
+  background: linear-gradient(#726957 0, #4f473b 37%, #353029);
+}
+.vitrine-base-top {
+  background: linear-gradient(115deg, #d1cbc1, #c8c2b7 65%, #c4bdb3);
+  box-shadow: inset 0 0 0 1.4px #252a26, inset 0 0 0 3px #867f6e;
+}
+.vitrine-pane-front, .vitrine-pane-back, .vitrine-pane-left, .vitrine-pane-right {
+  background: linear-gradient(180deg, #ebf5f30b, #effaf901 52%, #8fa49d13);
+  box-shadow: inset 1.45px 0 #c5d9d277, inset -1.35px 0 #667f7773,
+    inset 0 -1.3px #91a69c80;
+}
+.vitrine-pane-front {
+  background: linear-gradient(104deg, #e4ebe919, #f5faf905 42%, #d4e5e710);
+}
+.vitrine-pane-right {
+  background: linear-gradient(93deg, #82a3981a, #d8e8e509 86%);
+}
+.vitrine-lid-front, .vitrine-lid-back, .vitrine-lid-left, .vitrine-lid-right {
+  background: linear-gradient(90deg, #93aba1bf, #b8c9bbd9 48%, #92b1a3cf);
+}
+.vitrine-lid-top {
+  overflow: hidden;
+  background: linear-gradient(116deg, #e7f4fb08, transparent 30% 75%, #e2eef10d);
+  box-shadow: inset 0 1.35px #e4f2edbc, inset 1.2px 0 #d5e6ded4,
+    inset -1.6px 0 #799e8dc2, inset 0 -1.3px #a1bbaa;
+}
+.vitrine-lamp {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 30px;
+  background: radial-gradient(ellipse closest-side, #fff7e725 0 21%, #fff5d814 45%, transparent);
+}
+
+/* Uncoated stock sits flush to its support. The light on a wall card
+   comes from the same area of the photographic bay visible around it. */
+#world .exhibit-label {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  padding: 6px 7px;
+  overflow: hidden;
+  background-color: var(--paper-stock, #cecabf);
+  box-shadow: var(--paper-shadow-x, .35px) var(--paper-shadow-y, .85px) 1px #231b162c;
+  color: #37332e;
+  font: 9px/1.15 var(--cn);
+  pointer-events: auto;
+  cursor: zoom-in;
+  backface-visibility: hidden;
+}
+.exhibit-label.wall-label::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/gallery-bay.webp") var(--bay-position) / var(--bay-size) no-repeat;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: .28;
+}
+.exhibit-label > * { position: relative; }
+.exhibit-label .label-copy {
+  display: grid;
+  align-content: center;
+  gap: 1.6px;
+  min-width: 0;
+}
+.exhibit-label .label-copy > span { white-space: nowrap; }
+.exhibit-label .label-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  mix-blend-mode: multiply;
+  filter: saturate(.88);
+}
+.exhibit-label strong {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.exhibit-label[data-medium="雕塑"] strong { font-size: 12px; }

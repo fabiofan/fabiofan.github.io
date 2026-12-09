@@ -1,0 +1,54 @@
+/* One printed introduction on the west entrance wall. All lengths here are
+   relative to a centimetre before the camera projects the room. */
+#world .artist-wall {
+  display: grid;
+  grid-template-columns: 31.5% 1fr;
+  gap: 6em;
+  align-items: start;
+  color: #edd8bd;
+  font: 7px/1.4 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  text-shadow: 0 1px 2px rgb(34 11 9 / .3);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.artist-wall .artist-heading { margin: 0 0 4em; font-size: inherit; font-weight: 500; line-height: 1.05; }
+.artist-wall .artist-chinese { display: block; font-size: 14em; letter-spacing: .12em; }
+.artist-wall .artist-latin { display: block; margin-top: .25em; font: 400 7.4em/1.08 Georgia, serif; letter-spacing: .02em; }
+.artist-wall .artist-profile { font-size: 3.7em; line-height: 1.58; }
+.artist-wall .artist-profile p { margin: 0 0 .32em; }
+.artist-years { padding: 0; margin: 0; list-style: none; }
+.artist-wall .artist-years { column-count: 2; column-gap: 1.4em; font-size: 2.8em; line-height: 1.5; }
+.artist-wall .artist-year { break-inside: avoid; padding-bottom: .58em; }
+.artist-wall .artist-date { display: block; font-size: .92em; color: #dfbb88; font-family: Georgia, serif; }
+.mast-links { display: flex; align-items: center; gap: clamp(12px, 1.85vw, 30px); }
+.mast-links .ui-button { white-space: nowrap; }
+#artist-reader {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(830px, calc(100% - 36px));
+  max-width: 100%;
+  max-height: min(90dvh, 960px);
+  background: #451d1b;
+  color: #faf2e5;
+  overscroll-behavior: contain;
+  scrollbar-color: #886358 #451d1b;
+}
+.artist-page { padding: 0 clamp(22px, 5.2vw, 66px) clamp(28px, 6vw, 74px); }
+.artist-reader-tools { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; align-items: center; height: 64px; padding: 8px 18px 6px; background: #451d1b; }
+.artist-reader-tools .close-button { width: 42px; height: 42px; }
+.artist-page .artist-heading { margin: 0 0 28px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .45em; font: 500 clamp(32px, 5vw, 56px)/1.15 var(--cn); }
+.artist-page .artist-latin { font: 400 .82em/1.25 Georgia, serif; }
+.artist-page .artist-profile { padding-bottom: 20px; font: 400 clamp(15px, 1.6vw, 19px)/1.75 var(--cn); }
+.artist-page .artist-profile p { margin: 0 0 4px; }
+.artist-page .artist-year { display: grid; grid-template-columns: 4.3em 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid rgb(245 222 193 / .17); font: 400 clamp(15px, 1.45vw, 18px)/1.75 var(--cn); }
+.artist-page .artist-date { color: #edc999; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 650px) {
+  .mast-links { gap: 12px; }
+  .mast-links .ui-button { font-size: 12px; }
+  #artist-reader { width: 100%; height: 100%; max-height: 100dvh; }
+  .artist-reader-tools { height: calc(54px + env(safe-area-inset-top)); padding-top: max(6px, env(safe-area-inset-top)); }
+  .artist-page { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+  .artist-page .artist-year { column-gap: 9px; grid-template-columns: 3.8em 1fr; }
+}
+@media (max-width: 375px) { .gallery-identity > .gallery-divider, .gallery-identity > :last-child { display: none; } .mast-links { gap: 9px; } .mast-links .directory-symbol { display: none; } }

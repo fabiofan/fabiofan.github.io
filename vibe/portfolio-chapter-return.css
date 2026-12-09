@@ -1,0 +1,28 @@
+/* Return navigation for the mounted portfolio chapters. */
+.portfolio-chapter-return {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+  color: inherit;
+  font: 500 13px/1.2 -apple-system, "PingFang SC", sans-serif;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-underline-offset: .25em;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.portfolio-chapter-return:hover,
+.portfolio-chapter-return:focus-visible { text-decoration: underline; }
+.portfolio-chapter-return:focus-visible { outline: 2px solid #f1ce98; outline-offset: 3px; }
+.vibe-site-identity { display: flex; align-items: center; gap: clamp(12px, 2vw, 26px); }
+
+@media (max-width: 560px) {
+  .portfolio-chapter-return { font-size: 12px; }
+  .vibe-site-identity .signature,
+  .gallery-identity .portfolio-artist-name,
+  .gallery-identity .gallery-divider { display: none; }
+}
+@media (max-width: 350px) {
+  .gallery-identity > :last-child { display: none; }
+}

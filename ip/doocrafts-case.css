@@ -1,0 +1,167 @@
+/* The visual system case sits inside the shared project dialog. */
+.featured-doocrafts .project-cover { aspect-ratio:1860/869; background:#edf4f2; }
+.featured-doocrafts .project-cover>img { object-fit:contain; }
+.featured-doocrafts:hover .project-cover>img { transform:none; }
+.featured-doocrafts .project-number,
+.featured-doocrafts .open-project {
+  background: #1f2b2b;
+  color: #fff;
+}
+.featured-doocrafts:hover .open-project,
+.featured-doocrafts:focus-visible .open-project {
+  background: #fff;
+  color: #1f2b2b;
+  border-color: #1f2b2b;
+}
+.doocrafts-dialog .project-intro {
+  background:#fbfbf7;
+  padding-block:clamp(22px,3vw,42px);
+}
+.doocrafts-dialog .project-intro .eyebrow { color:#375f5b; }
+.doocrafts-dialog .project-title[data-slot=dialog-title] {
+  color:#1f2b2b;
+  font-weight:700;
+}
+.doocrafts-story { background:#fbfbf7; color:#1f2b2b; }
+.doocrafts-story :is(figure,h3,p,ul) { margin:0; }
+.doocrafts-story img { display:block; width:100%; height:auto; }
+.doo-hero { aspect-ratio:1860/869; overflow:hidden; background:#edf4f2; }
+.doo-hero img { height:100%; object-fit:contain; }
+.doocrafts-dialog .doo-credit { margin:0; padding:12px var(--project-inset,6%) 0; color:#475a55; font-size:14px; line-height:1.55; }
+.doo-section {
+  display:grid;
+  gap:clamp(16px,2.2vw,28px);
+  padding:clamp(30px,4vw,60px) var(--project-inset,6%);
+}
+.doo-section>h3 {
+  text-wrap:balance;
+  font-size:clamp(25px,3.1vw,42px);
+  font-weight:650;
+  line-height:1.18;
+  letter-spacing:-.04em;
+}
+.doo-brand-comparison { padding-bottom:0; }
+.doo-comparison-sheet {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.65fr);
+  background:white;
+  border-block:1px solid #ccd8d4;
+}
+.doo-comparison-sheet figure { min-width:0; padding:clamp(16px,2.25vw,32px); }
+.doo-comparison-sheet figure + figure { border-left:1px solid #dce3df; }
+.doo-reference-mark { height:clamp(62px,6.6vw,92px); display:flex; align-items:center; }
+.doo-reference .doo-reference-mark img { max-width:104px; max-height:54px; width:auto; height:auto; }
+.doo-position { background:#eef5f1; }
+.doo-position .doo-reference-mark img { width:min(84%,244px); height:auto; }
+.doo-comparison-sheet figcaption { margin-top:13px; }
+.doo-comparison-sheet figcaption a { color:#344843; font-size:15px; font-weight:650; text-underline-offset:3px; text-decoration:underline; }
+.doo-comparison-sheet figcaption a:focus-visible { outline:2px solid #285d53; outline-offset:4px; }
+.doo-comparison-sheet figcaption p { margin-top:5px; font-size:clamp(14px,1.15vw,16px); line-height:1.6; color:#43554f; }
+.doo-position h4 { margin:0; color:#1f2b2b; font-size:clamp(17px,1.5vw,22px); line-height:1.35; }
+.doo-brand-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+  grid-template-areas:"final palette";
+  gap:clamp(12px,2vw,26px);
+  align-items:start;
+}
+.doo-final-mark { grid-area:final; }
+.doo-figure { min-width:0; }
+.doo-figure figcaption { color:#536260; font-size:12px; line-height:1.55; margin-top:12px; }
+.doo-brand-grid .doo-figure img { background:#fff; }
+.doo-palette {
+  grid-area:palette; display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:0;
+  list-style:none;background:#dde4e0;border:1px solid #dde4e0;
+}
+.doo-palette li {
+  min-width:0;
+  min-height:76px;
+  padding:12px;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
+  background:var(--doo-swatch);
+}
+.doo-palette li:nth-child(2) { color:#140e0e; }
+.doo-palette li:last-child { color:#fff; }
+.doo-palette strong { font-size:clamp(13px,1.3vw,17px);font-weight:650; }
+.doo-palette span { font-size:12px;font-variant-numeric:tabular-nums; }
+.doo-palette small { font-size:11px; }
+.doo-character { background:#080c0c;color:#fcfffc; }
+.doo-character .doo-figure figcaption { color:#b8c9c4; }
+.doo-character .doo-figure img { background:#000; }
+.doo-application-grid { display:grid; gap:clamp(24px,4vw,44px); }
+.doo-application-grid img { background:#fff; }
+.doo-enlarge { display:block; cursor:zoom-in; }
+.doo-enlarge:focus-visible { outline:3px solid #226861; outline-offset:4px; }
+@font-face {
+  font-family:"Doo Sample CN";
+  src:url("/media/doocrafts-type/brand-regular.woff2") format("woff2");
+  font-weight:400;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Doo Sample CN";
+  src:url("/media/doocrafts-type/brand-medium.woff2") format("woff2");
+  font-weight:500;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Doo Sample Inter";
+  src:url("/media/doocrafts-type/brand-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+.doo-signatures {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-block:1px solid #ccd8d4;
+}
+.doo-signatures figure { padding:18px 0; text-align:center; min-width:0; }
+.doo-signatures figure + figure { border-left:1px solid #ccd8d4; }
+.doo-mark-field { display:grid; place-items:center; min-height:166px; }
+.doo-clearspace { width:max-content; padding:var(--mark-pad); outline:1px dashed #849e98; }
+.doo-clearspace img { width:var(--mark-width); height:auto; }
+.doo-signatures figcaption { display:grid; gap:3px; margin-top:12px; }
+.doo-signatures figcaption strong { font-size:15px; font-weight:600; }
+.doo-signatures figcaption span,.doo-type-specimens dt { color:#475a55; font-size:13px; line-height:1.55; }
+.doo-type-specimens h4 { font-size:20px; line-height:1.35; margin:0 0 18px; }
+.doo-type-specimens dl {
+  display:grid;
+  grid-template-columns:1fr 1fr 1.35fr;
+  gap:18px;
+  margin:0;
+}
+.doo-type-specimens dl>div { padding-top:15px; border-top:1px solid #ccd8d4; }
+.doo-type-specimens dd { margin:8px 0 0; font-size:clamp(23px,2.15vw,32px); line-height:1.36; }
+.doo-type-heading { font-family:"Doo Sample CN",sans-serif; font-weight:500; }
+.doo-type-body { font-family:"Doo Sample CN",sans-serif; font-weight:400; }
+.doo-type-latin { font-family:"Doo Sample Inter",sans-serif; font-weight:400; }
+.doocrafts-story .doo-mark-note { margin-top:8px; font-size:13px; color:#475a55; }
+.doo-lockups figcaption { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2%; text-align:center; }
+@media (min-width:721px) and (max-width:1000px) {
+  .doo-signatures { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .doo-signatures figure:last-child { grid-column:1 / -1; border-left:0; border-top:1px solid #ccd8d4; }
+  .doo-type-specimens dl { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:720px) {
+ .doo-signatures { grid-template-columns:1fr; }
+ .doo-signatures figure { padding:20px 0; }
+ .doo-signatures figure + figure { border-left:0; border-top:1px solid #ccd8d4; }
+ .doo-mark-field { min-height:0; padding:8px 0; }
+ .doo-type-specimens dl { grid-template-columns:1fr; gap:14px; }
+ .doo-section>h3 { font-size:26px; }
+ .doo-comparison-sheet { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .doo-comparison-sheet figure { padding:13px; }
+ .doo-comparison-sheet .doo-position { grid-column:1/-1; border-left:0; border-top:1px solid #dce3df; }
+ .doo-reference-mark { height:45px; }
+ .doo-reference .doo-reference-mark img { max-width:min(100%,90px); max-height:42px; }
+ .doo-position .doo-reference-mark img { width:min(78%,178px); }
+ .doo-comparison-sheet figcaption { margin-top:9px; }
+ .doo-brand-grid {
+   grid-template-columns:minmax(0,1fr);
+   grid-template-areas:"final" "palette";
+   gap:12px;
+ }
+ .doo-palette { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .doo-palette li { min-height:55px; padding:6px; gap:2px; }
+ .doo-figure figcaption { margin-top:9px; }
+}

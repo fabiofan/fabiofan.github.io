@@ -1,0 +1,162 @@
+/* Architecture uses the same perspective and world transform as the original works. */
+.museum-floor,
+.museum-art-wall,
+.museum-entry-wall,
+.museum-return-wall,
+.museum-side-wall,
+.museum-skirting,
+.museum-entry-base,
+.museum-clerestory,
+.museum-ceiling,
+.museum-track,
+.museum-spotlight,
+.museum-picture-bay {
+  pointer-events: none;
+}
+
+.museum-floor {
+  background-color: #302d2a;
+  background-image:
+    var(--museum-floor-light),
+    linear-gradient(114deg, rgb(18 15 15 / 20%), transparent 54%, rgb(21 16 15 / 14%)),
+    url("assets/microcement.webp");
+  /* World units are centimetres. Keep the trowel and mineral grain at floor scale. */
+  background-size: auto, auto, 100% 100%, 158px 158px;
+  background-position: center, center, center, 37px 61px;
+}
+.museum-floor-beam {
+  background: radial-gradient(ellipse closest-side, rgb(var(--beam-rgb) / var(--beam-level)),
+    rgb(var(--beam-rgb) / calc(var(--beam-level) * .85)) 26%,
+    rgb(var(--beam-rgb) / calc(var(--beam-level) * .38)) 60%,
+    rgb(var(--beam-rgb) / 0) 100%);
+}
+
+.museum-art-wall {
+  background-color: #471817;
+  background-image:
+    var(--museum-wall-light),
+    linear-gradient(180deg, #10050963, #10030335 25%, #16060638 72%, #160c0c61),
+    url("assets/red-plaster.webp");
+  background-size: auto, auto, 100% 100%, 140px 140px;
+}
+
+.museum-skirting,
+.museum-entry-base {
+  background: linear-gradient(180deg, #110c0c 0 1px, #2b1b1b 1.6px, #241a19 77%, #170f10);
+}
+
+.museum-ceiling {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 217px, rgba(4,6,5,.25) 217.5px 219px, transparent 219.5px 220px),
+    linear-gradient(153deg, #221c1d 2%, #1a1617 49%, #141113 98%);
+}
+
+.museum-entry-wall {
+  background-color: #431f21;
+  background-image:
+    radial-gradient(ellipse 210px 186px at 53% 31%, rgba(187,113,91,.15), transparent),
+    linear-gradient(180deg, rgba(20,7,10,.21), transparent 24%, transparent 64%, rgba(19,8,11,.28)),
+    repeating-linear-gradient(90deg, transparent 0 131px, rgba(22,10,14,.23) 131.5px 132.3px, transparent 133px 134px),
+    linear-gradient(113deg, #422025, #55282a 49%, #452024);
+}
+
+.museum-side-wall,
+.museum-return-wall {
+  background:
+    linear-gradient(180deg, rgba(20,9,12,.24), transparent 20%, transparent 74%, rgba(18,8,11,.26)),
+    repeating-linear-gradient(90deg, transparent 0 146px, rgba(22,9,14,.20) 146.4px 147px, transparent 147.7px 148px),
+    linear-gradient(105deg, #381b20, #4b2529 63%, #402023);
+}
+
+.museum-entry-wall::before,
+.museum-side-wall::before,
+.museum-return-wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/red-plaster.webp") repeat 0 0 / 160px 160px;
+  opacity: .43;
+}
+
+.museum-clerestory {
+  background:
+    linear-gradient(180deg, #1b1516 0 5%, rgba(43,34,33,.93) 7%, transparent 28%, rgba(103,91,75,.06) 78%, #4c423c 93%, #60564d 96%, #2e2423 100%),
+    repeating-linear-gradient(90deg, transparent 0 112px, #392e2c 113px 116px),
+    linear-gradient(18deg, #5c4942, #796658 38%, #887564 87%, #6d5950);
+  border-inline: 3px solid #302423;
+}
+
+/* Fine, tiled mineral grain stays attached to the room as the eye moves. */
+.museum-art-wall::after,
+.museum-entry-wall::after,
+.museum-return-wall::after,
+.museum-side-wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0h192v192H0z' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 132px 132px;
+  opacity: .045;
+  pointer-events: none;
+}
+
+.museum-track {
+  background: linear-gradient(90deg, #171517, #141113 72%, #343031);
+}
+
+/* Each emitter is a short extruded octagonal head. Its aperture stays attached
+   to the cylinder as the viewing angle changes. */
+.museum-lamp-arm {
+  background: linear-gradient(90deg, #151315, #6b5f56 36%, #312c2c 70%, #1a1718);
+}
+.museum-lamp-adapter {
+  background: linear-gradient(170deg, #544b44, #272426 50%, #181719);
+  border-radius: 1px;
+}
+.museum-spotlight { transform-style: preserve-3d; }
+.museum-spotlight > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  display: block;
+}
+.museum-lamp-facet {
+  background: linear-gradient(to bottom,
+    rgb(calc(var(--metal-tone) * 1.2) calc(var(--metal-tone) * 1.15) var(--metal-tone)) 0 6%,
+    rgb(var(--metal-tone) var(--metal-tone) var(--metal-tone)) 7% 81%,
+    #171619 82% 87%, #393435 88% 97%, #252124 98%);
+}
+.museum-lamp-back {
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #4d4945, #262525 66%, #191819 92%);
+}
+.museum-lamp-lens {
+  border-radius: 50%;
+  background: radial-gradient(circle at 47% 43%, rgb(var(--lens-rgb)) 0 25%,
+    color-mix(in srgb, rgb(var(--lens-rgb)) 92%, #655d52) 38%,
+    color-mix(in srgb, rgb(var(--lens-rgb)) 66%, #3e3832) 51%,
+    #877963 57%, #232226 65%, #141316 83%, #655950 92%, #302b2b);
+}
+.museum-picture-bay {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 81%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 81%, transparent);
+  -webkit-mask-composite: source-in;
+}
+.museum-picture-bay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* The plaster catches the broad falloff around the framed image. */
+  background: radial-gradient(ellipse 35% 35% at 43.5% 55%,
+    rgba(250,207,160,.16), rgba(244,189,142,.08) 46%, transparent);
+}
+.museum-wall-rail {
+  background: linear-gradient(#110e0e, #090809 24%, #211e1c 45%, #0c0a0a 78%, #19110f);
+  box-shadow: 0 2px 2px #1a0807a8;
+}

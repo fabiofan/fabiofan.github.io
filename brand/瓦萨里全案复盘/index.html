@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>瓦萨里艺术 · 范文博</title>
+  <script>
+    const vasariAnchors = {
+      "#identity": "#vasari",
+      "#original": "#wayfinding",
+      "#space": "#wayfinding",
+      "#references": "#vasari-references",
+      "#applications": "#vasari-applications"
+    };
+    const vasariAnchor = vasariAnchors[location.hash] || "#vasari";
+    location.replace(new URL("../index.html" + vasariAnchor, location.href));
+  </script>
+
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/brand-entry/route.css?v=cee540401e">
+  <script defer src="/brand-entry/route.js?v=814305617e"></script>
+</head>
+<body>
+  <a href="../index.html#vasari">查看瓦萨里艺术 · 品牌形象与识别</a>
+</body>
+</html>

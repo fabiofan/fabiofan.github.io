@@ -1,0 +1,227 @@
+:root {
+  --night:#0e0d13;
+  --light:#f1edf3;
+  --soft:#c7bfcc;
+}
+body[data-project="forum"] { background:var(--night); color:var(--light); }
+body[data-project="forum"] :focus-visible { outline-color:#dac7ee; }
+.forum-page :is(h1,h2,p,figure) { margin:0; }
+.forum-page { overflow-wrap:break-word; }
+body[data-project="forum"] [data-mast] { left:auto; right:0; color:#493e49; }
+body[data-project="forum"] .film-card.forum-cover {
+  display:block; width:100%; height:100svh; min-height:0; padding:0; overflow:hidden;
+  background:#eeeae7; color:#342a34; text-align:center;
+}
+.forum-cover .cover-art {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  view-transition-name:venue-forum; overflow:hidden; border-radius:0;
+}
+.poster-frame {
+  /* Keep the printed type at its natural aspect. The two unprinted paper
+     bands absorb the difference between the sheet and the screen. */
+  display:grid; width:100%; height:100%; pointer-events:none;
+  grid-template-rows:min(6.25vw,10svh) minmax(0,.61fr) min(38.679vw,70svh) minmax(0,1fr) min(5.542vw,5.2svh);
+}
+.paper-strip { display:block; width:100%; height:100%; min-height:0; overflow:hidden; }
+.cover-imprint {
+  position:absolute; z-index:1; left:50%; bottom:clamp(54px,8.8svh,145px);
+  transform:translateX(-50%); text-align:center; pointer-events:none;
+}
+.cover-imprint h1 { font:400 clamp(26px,min(3.1vw,4.9svh),58px)/1.18 var(--han); white-space:nowrap; }
+.cover-enter { position:absolute; z-index:1; left:clamp(16px,3vw,54px); bottom:max(4px,env(safe-area-inset-bottom)); }
+.academy-logo { display:block; height:auto; object-fit:contain; }
+.kv-imprint .academy-logo { flex:0 0 auto; width:clamp(152px,16vw,250px); }
+.kv-next { display:inline-flex; align-items:center; gap:.8em; min-height:44px; text-decoration:none; pointer-events:auto; }
+.kv-next i { font:400 15px/1 var(--sans); }
+.is-film .forum-colophon { filter:blur(var(--ink-focus,0px)); }
+@media (max-aspect-ratio:4/5) {
+  .poster-frame {
+    grid-template-rows:9vw minmax(0,.9fr) 38.679vw minmax(0,1fr) 5.542vw;
+    background:#eeeae7 center / 50vw auto repeat url("assets/forum/materials/forum-paper.webp");
+  }
+  .poster-frame .paper-strip:first-child { width:144%; }
+  .poster-frame .paper-strip:nth-child(2) {
+    height:min(100%,16vw); align-self:end;
+    mask-image:linear-gradient(transparent,black 36%);
+  }
+  .poster-frame .paper-strip:nth-child(4) {
+    height:min(100%,30vw); align-self:start;
+    mask-image:linear-gradient(black 45%,transparent);
+  }
+  .cover-imprint { bottom:max(21svh,55px); }
+  .cover-imprint h1 { font-size:clamp(28px,7vw,48px); }
+  body[data-project="forum"] [data-mast] { top:9vw; }
+}
+@media (max-height:480px) and (orientation:landscape) {
+  .cover-imprint { bottom:6.4svh; }
+  .cover-imprint h1 { font-size:clamp(18px,4.2svh,23px); }
+}
+/* Two printed originals share a single sheet. Keep the brush marks, pinyin
+   and drawn figure at their own proportions while the sheet changes shape. */
+.forum-studies {
+  color:#211f23; background:#fbfaf7; padding:0;
+  display:block; text-align:left; overflow:hidden;
+}
+.is-film .forum-studies { visibility:hidden; }
+.kv-sheet {
+  --sheet-gutter:clamp(20px,5.8vw,116px);
+  width:100%; min-height:100svh; height:100svh; margin:auto;
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+  padding:clamp(16px,4.5svh,54px) var(--sheet-gutter) clamp(14px,3.4svh,42px);
+}
+.kv-imprint,.kv-foot {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  color:#39323d; font:400 clamp(12px,.96vw,16px)/1.55 var(--han);
+}
+.kv-imprint { letter-spacing:.09em; }
+.kv-imprint time { font:400 clamp(12px,.93vw,15px)/1.55 Georgia,serif; letter-spacing:.08em; }
+.kv-composition {
+  position:relative; width:min(100%,149svh); aspect-ratio:1.93;
+  place-self:center;
+}
+.kv-hand,.kv-grid,.kv-gesture { position:absolute; display:block; }
+.kv-hand { left:0; top:6%; width:47%; height:auto; }
+.kv-grid {
+  right:0; top:2%; height:95%;
+  aspect-ratio:534/715; overflow:visible;
+}
+.kv-line {
+  position:absolute; left:0; width:100%; height:33.334%;
+  background-image:url("assets/forum/kv/type-grid.png");
+  background-repeat:no-repeat; background-size:100% 300%;
+}
+.kv-line:nth-child(1) { top:0; background-position:center top; }
+.kv-line:nth-child(2) { top:33.333%; background-position:center center; }
+.kv-line:nth-child(3) { top:66.666%; background-position:center bottom; }
+.kv-gesture { left:37%; bottom:-1%; width:24%; aspect-ratio:1; mix-blend-mode:multiply; }
+.kv-gesture img,.kv-gesture video { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.kv-gesture video { opacity:0; }
+.kv-gesture video.is-playing { opacity:1; }
+.kv-next {
+  margin-inline-start:auto; padding:0; color:inherit; font:inherit; min-height:40px;
+  white-space:nowrap; pointer-events:auto;
+}
+.kv-foot i { margin-left:.14em; font-size:12px; }
+.kv-next:hover { color:#532194; text-decoration:underline; text-underline-offset:.24em; }
+body[data-project="forum"] .forum-studies :focus-visible { outline-color:#4c2d87; }
+body.is-film .film-stage {
+  --aperture-h:min(74svh,61vw,780px);
+  --aperture-w:calc(var(--aperture-h) * 1.514);
+}
+.is-film .projection { background:var(--night); }
+.film-shot { width:min(90vw,1080px); }
+.film-shot img,.is-film .film-shot img { aspect-ratio:auto; object-fit:contain; }
+.film-shot figcaption { padding:10px 0 3.5rem; }
+body:not(.is-film) .film-shot { margin-inline:auto; }
+/* Keep the caption and zoom button on the photograph’s two edges as the
+   projection moves between the 4:3 photographs and the wider entrance pair. */
+.is-film .film-controls {
+  --still-aspect:1.5;
+  width:min(var(--aperture-w), calc(var(--aperture-h) * var(--still-aspect)));
+  top:calc(50% + min(var(--aperture-h), calc(var(--aperture-w) / var(--still-aspect))) / 2);
+  padding:0; color:var(--soft);
+}
+.film-controls button,.film-shot button { color:var(--soft); flex-shrink:0; white-space:nowrap; }
+.ma-caption { display:inline-block; max-width:100%; line-height:1.45; letter-spacing:0; }
+.ma-caption .caption-phrase { display:inline-block; white-space:nowrap; }
+
+.film-card.forum-materials {
+  background:#e9e5e3; color:#3f3342; display:grid; place-items:center;
+  place-content:center; padding:clamp(48px,8svh,88px) 0;
+}
+.is-film .forum-materials { visibility:hidden; }
+.materials-title {
+  position:absolute; left:clamp(20px,5.8vw,116px); top:clamp(8px,3.6svh,44px);
+  font:400 clamp(17px,1.6vw,25px)/1.45 var(--han);
+}
+.material-print {
+  display:block; width:100%; padding:0; border:0; background:transparent;
+  cursor:zoom-in; pointer-events:auto;
+}
+.forum-materials .material-print {
+  width:min(92vw,123svh,calc(150svh - 180px),1536px);
+  border-radius:var(--photo-radius);
+}
+.forum-materials .material-print img {
+  display:block; width:100%; height:auto; border-radius:inherit;
+}
+.materials-next {
+  position:absolute; right:clamp(20px,5.8vw,116px); bottom:clamp(6px,3.4svh,42px);
+  font:400 clamp(12px,.96vw,16px)/1.55 var(--han);
+}
+.forum-materials :focus-visible { outline:2px solid #674578; outline-offset:4px; }
+/* Preserve the original wide photographs in two offset lines of sight. */
+.forum-seminar {
+  display:grid; place-content:center; padding:0; background:var(--night);
+}
+.is-film .forum-seminar { visibility:hidden; }
+.is-film .projection-after-seminar { background:transparent; }
+.seminar-spread {
+  display:grid; grid-template-columns:repeat(12,minmax(0,1fr));
+  row-gap:clamp(12px,2.4svh,28px);
+  width:min(90vw,calc(168svh - 165px),1420px);
+}
+.seminar-host { grid-column:1 / 8; }
+.seminar-talk { grid-column:5 / -1; }
+.seminar-photo {
+  display:block; width:100%; padding:0; border:0;
+  background:transparent; color:var(--soft); cursor:zoom-in; pointer-events:auto;
+}
+.seminar-photo img { width:100%; height:auto; display:block; }
+.seminar-caption {
+  display:flex; align-items:center; gap:.7em; min-height:32px; padding-top:4px;
+  font:400 clamp(13px,1.08vw,17px)/1.55 var(--han);
+}
+.seminar-talk .seminar-caption { justify-content:flex-end; }
+.seminar-caption i { font:400 .9em/1 var(--sans); }
+.seminar-photo:hover,.seminar-photo:focus-visible { color:var(--light); }
+@media (max-width:700px) and (orientation:portrait) {
+  .seminar-spread { width:94vw; row-gap:clamp(25px,5svh,46px); }
+  .seminar-host { grid-column:1 / 12; }
+  .seminar-talk { grid-column:2 / -1; }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .seminar-spread {
+    width:min(92vw,calc(368svh - 70px)); grid-template-columns:1fr 1.13fr;
+    gap:clamp(14px,3vw,35px); align-items:start;
+  }
+  .seminar-host { grid-column:1; }
+  .seminar-talk { grid-column:2; padding-top:9svh; }
+}
+
+.epilogue { background:transparent; }
+.forum-colophon { text-align:center; }
+.forum-colophon h2 { font:400 clamp(34px,4.9vw,80px)/1.4 var(--han); letter-spacing:.035em; }
+.credit-event { margin-top:1.1em !important; font:400 clamp(15px,1.25vw,20px)/1.7 var(--han); }
+.credit-place { margin-top:1em !important; color:var(--soft); font:400 clamp(15px,1.15vw,18px)/1.75 var(--han); }
+.credit-place { display:grid; justify-items:center; gap:.35em; }
+.credit-by {
+  display:flex; align-items:baseline; justify-content:center; gap:1em;
+  padding-top:clamp(24px,4.5svh,58px); font:400 clamp(17px,1.4vw,23px)/1.5 var(--han);
+}
+@media (max-width:700px) and (orientation:portrait) {
+  body.is-film .film-stage { --aperture-w:94vw; --aperture-h:calc(94vw * .75); }
+  .film-shot { width:94vw; }
+  .film-controls,.film-shot figcaption { font-size:13px; }
+  .kv-sheet { --sheet-gutter:6vw; padding-block:max(22px,4svh) max(12px,2svh); }
+  .kv-imprint { font-size:12px; }
+  .kv-imprint time { font-size:11px; }
+  .kv-composition { width:min(100%,54svh); aspect-ratio:.66; }
+  .kv-hand { top:0; width:79%; left:0; }
+  .kv-grid { height:51%; top:auto; bottom:0; right:0; }
+  .kv-gesture { width:46%; bottom:6%; left:-5%; }
+  .kv-foot { align-items:flex-end; font-size:12px; gap:5px; }
+  .kv-foot i { font-size:10px; }
+}
+@media (min-width:701px) and (orientation:portrait) {
+  .kv-composition { width:min(72vw,54svh); aspect-ratio:.74; }
+  .kv-hand { top:0; width:75%; }
+  .kv-grid { height:54%; top:auto; bottom:0; }
+  .kv-gesture { width:43%; bottom:3%; left:0; }
+  body.is-film .film-stage { --aperture-w:90vw; --aperture-h:calc(90vw * .75); }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .forum-colophon h2 { font-size:34px; }
+  .kv-sheet { padding-block:10px 4px; }
+  .kv-composition { width:min(83vw,145svh); }
+}

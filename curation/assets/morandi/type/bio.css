@@ -1,0 +1,60 @@
+/* 字由拂尘 · 可画正式印稿。坐标与词组宽度以一个汉字的字身为单位。 */
+@supports (mask-image: linear-gradient(black, black)) or (-webkit-mask-image: linear-gradient(black, black)) {
+  .m-ink.bio-token::after {
+    -webkit-mask: url("bio-ink.png") var(--bio-x) var(--bio-y) / 24em 12.0833333em no-repeat;
+    mask: url("bio-ink.png") var(--bio-x) var(--bio-y) / 24em 12.0833333em no-repeat;
+  }
+  .bio-t00 { --w: 5.5em; --bio-x: -0.0208333em; --bio-y: -0.0208333em; }
+  .bio-t01 { --w: 4.5138889em; --bio-x: -5.5625em; --bio-y: -0.0208333em; }
+  .bio-t02 { --w: 6.5138889em; --bio-x: -10.1180556em; --bio-y: -0.0208333em; }
+  .bio-t03 { --w: 4.0208333em; --bio-x: -16.6736111em; --bio-y: -0.0208333em; }
+  .bio-t04 { --w: 6em; --bio-x: -0.0208333em; --bio-y: -1.2291667em; }
+  .bio-t05 { --w: 3em; --bio-x: -6.0625em; --bio-y: -1.2291667em; }
+  .bio-t06 { --w: 5em; --bio-x: -9.1041667em; --bio-y: -1.2291667em; }
+  .bio-t07 { --w: 3em; --bio-x: -14.1458333em; --bio-y: -1.2291667em; }
+  .bio-t08 { --w: 3em; --bio-x: -17.1875em; --bio-y: -1.2291667em; }
+  .bio-t09 { --w: 2em; --bio-x: -20.2291667em; --bio-y: -1.2291667em; }
+  .bio-t10 { --w: 5em; --bio-x: -0.0208333em; --bio-y: -2.4375em; }
+  .bio-t11 { --w: 5em; --bio-x: -5.0625em; --bio-y: -2.4375em; }
+  .bio-t12 { --w: 5.7222222em; --bio-x: -10.1041667em; --bio-y: -2.4375em; }
+  .bio-t13 { --w: 2em; --bio-x: -15.8680556em; --bio-y: -2.4375em; }
+  .bio-t14 { --w: 4em; --bio-x: -17.9097222em; --bio-y: -2.4375em; }
+  .bio-t15 { --w: 3em; --bio-x: -0.0208333em; --bio-y: -3.6458333em; }
+  .bio-t16 { --w: 3em; --bio-x: -3.0625em; --bio-y: -3.6458333em; }
+  .bio-t17 { --w: 2em; --bio-x: -6.1041667em; --bio-y: -3.6458333em; }
+  .bio-t18 { --w: 3em; --bio-x: -8.1458333em; --bio-y: -3.6458333em; }
+  .bio-t19 { --w: 5em; --bio-x: -11.1875em; --bio-y: -3.6458333em; }
+  .bio-t20 { --w: 5em; --bio-x: -16.2291667em; --bio-y: -3.6458333em; }
+  .bio-t21 { --w: 3em; --bio-x: -0.0208333em; --bio-y: -4.8541667em; }
+  .bio-t22 { --w: 4.3611111em; --bio-x: -3.0625em; --bio-y: -4.8541667em; }
+  .bio-t23 { --w: 5.3611111em; --bio-x: -7.4652778em; --bio-y: -4.8541667em; }
+  .bio-t24 { --w: 3em; --bio-x: -12.8680556em; --bio-y: -4.8541667em; }
+  .bio-t25 { --w: 5em; --bio-x: -15.9097222em; --bio-y: -4.8541667em; }
+  .bio-t26 { --w: 2em; --bio-x: -20.9513889em; --bio-y: -4.8541667em; }
+  .bio-t27 { --w: 5em; --bio-x: -0.0208333em; --bio-y: -6.0625em; }
+  .bio-t28 { --w: 5em; --bio-x: -5.0625em; --bio-y: -6.0625em; }
+  .bio-t29 { --w: 5em; --bio-x: -10.1041667em; --bio-y: -6.0625em; }
+  .bio-t30 { --w: 4em; --bio-x: -15.1458333em; --bio-y: -6.0625em; }
+  .bio-t31 { --w: 4em; --bio-x: -19.1875em; --bio-y: -6.0625em; }
+  .bio-t32 { --w: 4em; --bio-x: -0.0208333em; --bio-y: -7.2708333em; }
+  .bio-t33 { --w: 3em; --bio-x: -4.0625em; --bio-y: -7.2708333em; }
+  .bio-t34 { --w: 3em; --bio-x: -7.1041667em; --bio-y: -7.2708333em; }
+  .bio-t35 { --w: 5em; --bio-x: -10.1458333em; --bio-y: -7.2708333em; }
+  .bio-t36 { --w: 5em; --bio-x: -15.1875em; --bio-y: -7.2708333em; }
+  .bio-t37 { --w: 4em; --bio-x: -0.0208333em; --bio-y: -8.4791667em; }
+  .bio-t38 { --w: 3em; --bio-x: -4.0625em; --bio-y: -8.4791667em; }
+  .bio-t39 { --w: 4em; --bio-x: -7.1041667em; --bio-y: -8.4791667em; }
+  .bio-t40 { --w: 3em; --bio-x: -11.1458333em; --bio-y: -8.4791667em; }
+  .bio-t41 { --w: 3em; --bio-x: -14.1875em; --bio-y: -8.4791667em; }
+  .bio-t42 { --w: 3em; --bio-x: -17.2291667em; --bio-y: -8.4791667em; }
+  .bio-t43 { --w: 5em; --bio-x: -0.0208333em; --bio-y: -9.6875em; }
+  .bio-t44 { --w: 3em; --bio-x: -5.0625em; --bio-y: -9.6875em; }
+  .bio-t45 { --w: 3em; --bio-x: -8.1041667em; --bio-y: -9.6875em; }
+  .bio-t46 { --w: 2em; --bio-x: -11.1458333em; --bio-y: -9.6875em; }
+  .bio-t47 { --w: 3em; --bio-x: -13.1875em; --bio-y: -9.6875em; }
+  .bio-t48 { --w: 2em; --bio-x: -16.2291667em; --bio-y: -9.6875em; }
+  .bio-t49 { --w: 3em; --bio-x: -18.2708333em; --bio-y: -9.6875em; }
+  .bio-t50 { --w: 3em; --bio-x: -0.0208333em; --bio-y: -10.8958333em; }
+  .bio-t51 { --w: 4em; --bio-x: -3.0625em; --bio-y: -10.8958333em; }
+  .bio-t52 { --w: 5em; --bio-x: -7.1041667em; --bio-y: -10.8958333em; }
+}

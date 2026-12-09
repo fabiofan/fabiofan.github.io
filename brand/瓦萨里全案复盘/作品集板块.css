@@ -1,0 +1,199 @@
+#vasari {
+  --v-cream: #f1e8d8;
+  --v-dark: #302b27;
+  --v-gold: #e6cda8;
+  --v-muted: #624f3e;
+}
+#vasari .wrap { width:min(calc(100% - 2 * var(--side)),1270px); }
+#vasari :is(h2,h3) { letter-spacing:-.025em; }
+#vasari .art figcaption { color:var(--v-muted); }
+#vasari .vasari-heading { margin-bottom:clamp(20px,2.7vw,41px); }
+#vasari .vasari-heading > p {
+  margin-top:10px;
+  color:var(--v-muted);
+  font-size:clamp(14px,1.14vw,17px);
+  line-height:1.7;
+}
+#vasari .vasari-cover {
+  background-color:var(--v-dark);
+  background-image:
+    radial-gradient(ellipse at 65% 39%,rgb(163 139 112 / 14%),transparent 56%),
+    linear-gradient(100deg,rgb(25 21 18 / 68%),rgb(34 29 25 / 42%) 64%,rgb(24 20 17 / 62%)),
+    url("../整站预排/vasari-paper.webp");
+  background-size:100% 100%,100% 100%,485px 485px;
+  color:var(--v-gold);
+}
+#vasari .vasari-cover-layout {
+  min-height:min(840px,calc(100svh - 65px));
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(20px,3.8vw,62px);
+  align-items:center;
+  padding-block:clamp(34px,6vw,92px);
+}
+#vasari .vasari-cover-copy { align-self:end; padding-bottom:clamp(6px,2.4vw,34px); }
+#vasari .vasari-cover h2 {
+  color:#f4e4cb;
+  font-size:clamp(45px,7vw,101px);
+  line-height:1.02;
+  white-space:nowrap;
+}
+#vasari .vasari-cover .role { margin-top:18px; color:#edd9ba; }
+#vasari .vasari-category { margin-top:5px; color:#d2bda1; font-size:14px; }
+#vasari .vasari-next {
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  margin-top:clamp(28px,4vw,62px);
+  padding-bottom:5px;
+  border-bottom:1px solid #a58d71;
+  text-decoration:none;
+  font-size:13px;
+}
+#vasari .vasari-cover a:focus-visible { outline-color:var(--v-gold); }
+#vasari .vasari-cover-mark {
+  width:min(100%,clamp(340px,36vw,544px));
+  margin-inline:auto;
+}
+html.review-brand:has(:is(#vasari,#wayfinding,#vasari-applications,#vasari-references):target) .mast {
+  color:#f4e5ca;
+  background:#302b27;
+  border-bottom-color:#574a3b;
+}
+html.review-brand:has(:is(#vasari,#wayfinding,#vasari-applications,#vasari-references):target) .mast nav a[href="#vasari"] {
+  text-decoration:underline;
+  text-underline-offset:.4em;
+}
+html.review-brand:has(:is(#vasari,#wayfinding,#vasari-applications,#vasari-references):target) .mast a:focus-visible {
+  outline-color:#ead2ab;
+}
+html.review-brand:has(#vasari:target) { scroll-padding-top:65px; }
+#vasari .vasari-space { background:#f2eee5; }
+#vasari .vasari-store-photo { width:min(100%,1160px); }
+#vasari .vasari-store-photo a {
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:1.74;
+}
+#vasari .vasari-store-photo img {
+  position:absolute;
+  top:0;
+  left:-28.72%;
+  width:153.51%;
+  max-width:none;
+}
+#vasari .vasari-store-studies {
+  display:grid;
+  grid-template-columns:minmax(0,.91fr) repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:clamp(16px,2.35vw,34px);
+  margin-top:clamp(26px,3.5vw,49px);
+}
+#vasari .vasari-elevation a {
+  display:grid;
+  place-items:center;
+  aspect-ratio:2;
+  padding:clamp(6px,1.2vw,18px);
+  background:#e9dfcd;
+}
+#vasari .vasari-applications {
+  background:#e9dfcd;
+  padding-block:clamp(47px,5.1vw,77px);
+}
+#vasari .vasari-application-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.67fr);
+  align-items:start;
+  gap:clamp(24px,5.1vw,73px);
+}
+#vasari .vasari-apron { width:min(100%,370px); }
+#vasari .vasari-application-support {
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  gap:clamp(20px,3vw,43px);
+  align-items:start;
+  padding-top:clamp(19px,3.1vw,45px);
+}
+#vasari .vasari-paper-grid { display:grid; gap:clamp(12px,1.6vw,26px); }
+#vasari .vasari-paper-grid figure:last-child { width:77%; margin-left:auto; }
+#vasari .vasari-bag-frame {
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:2064 / 1022;
+}
+#vasari .vasari-bag-frame img {
+  position:absolute;
+  top:-28.77%;
+  left:0;
+  width:106.59%;
+  max-width:none;
+}
+#vasari .vasari-uniform-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(9px,1.05vw,16px);
+  padding-top:clamp(16px,2.5vw,36px);
+}
+#vasari .vasari-uniform-grid img { aspect-ratio:3 / 4; object-fit:contain; }
+#vasari .vasari-applications .art figcaption { margin-top:8px; }
+#vasari .vasari-research { background:#f8f5ec; }
+#vasari .vasari-reference-pair {
+  display:grid;
+  grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);
+  align-items:end;
+  gap:clamp(17px,3.6vw,48px);
+}
+#vasari .vasari-reference-seal a {
+  aspect-ratio:1.46;
+  overflow:hidden;
+  background:var(--v-dark);
+  padding:6% 9% 0;
+}
+#vasari .vasari-research-notes { border-top:1px solid #d4c6b3; padding-top:12px; }
+#vasari .vasari-research-notes p { max-width:60em; margin-top:10px; color:var(--v-muted); line-height:1.7; }
+#vasari .vasari-more-plates {
+  display:grid;
+  grid-template-columns:minmax(0,3fr) minmax(0,1fr);
+  align-items:start;
+  gap:clamp(12px,3vw,43px);
+  margin-top:22px;
+  max-width:840px;
+}
+@media (max-width:740px) {
+  #vasari .vasari-cover-layout {
+    min-height:min(720px,calc(100svh - 57px));
+    grid-template-columns:minmax(0,1fr);
+    align-content:center;
+    gap:16px;
+    padding-block:35px 30px;
+  }
+  #vasari .vasari-cover-copy { padding-bottom:0; }
+  #vasari .vasari-cover h2 { font-size:clamp(45px,12.2vw,72px); }
+  #vasari .vasari-cover .role { margin-top:11px; font-size:13px; }
+  #vasari .vasari-category { font-size:13px; }
+  #vasari .vasari-next { margin-top:19px; }
+  #vasari .vasari-cover-mark { grid-row:1; width:min(88%,375px); }
+  #vasari .vasari-store-photo a { aspect-ratio:1.57; }
+  #vasari .vasari-store-studies { grid-template-columns:minmax(0,1fr); gap:19px; }
+  #vasari .vasari-elevation { width:min(100%,390px); }
+  #vasari .vasari-application-grid { grid-template-columns:minmax(0,1fr); gap:26px; }
+  #vasari .vasari-apron { width:min(72%,310px); }
+  #vasari .vasari-application-support { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding-top:0; }
+  #vasari .vasari-paper-grid { gap:10px; }
+  #vasari .vasari-paper-grid figure:last-child { width:88%; }
+  #vasari .vasari-uniform-grid { gap:6px; padding-top:0; }
+  #vasari .vasari-applications .art figcaption { font-size:11px; }
+  #vasari .vasari-reference-pair { grid-template-columns:minmax(0,1fr); }
+  #vasari .vasari-reference-seal { width:min(64%,300px); justify-self:end; }
+}
+@media (max-width:580px) {
+  html.review-brand:has(#vasari:target) { scroll-padding-top:57px; }
+  #vasari .vasari-application-support { grid-template-columns:minmax(0,1fr); }
+  #vasari .vasari-paper-grid { grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); align-items:end; }
+  #vasari .vasari-paper-grid figure:last-child { width:100%; }
+  #vasari .vasari-uniform-grid { width:80%; justify-self:end; }
+}
+@media print {
+  #vasari .vasari-cover-layout { min-height:0; }
+  #vasari .vasari-next { display:none; }
+}

@@ -1,0 +1,105 @@
+:root {
+  --paper:#f6f4ed;
+  --ink:#25251f;
+  --muted:#625f56;
+  --line:#c8c5b9;
+  --margin:clamp(18px,4.2vw,78px);
+  --photo-radius:clamp(14px,1.85vw,28px);
+  --han:"字由拂尘","HelloFont FuChen","Songti SC","Noto Serif CJK SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",Arial,sans-serif;
+  color-scheme:light;
+  font-family:var(--han);
+  color:var(--ink);
+  background:var(--paper);
+}
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); }
+img { max-width:100%; }
+figure > img, [data-photo] > img, :is(.m-print,.m-vessel,.m-poster) > button, #detail-img {
+  border-radius:var(--photo-radius);
+}
+.chapter-next > img, .m-bio-detail {
+  border-radius:calc(var(--photo-radius) * .5);
+}
+/* Fit the image element to the photograph so its corners follow the paper or
+   photograph itself, including portrait works on the wide projection stage. */
+.is-film:is([data-project="forum"],[data-project="morandi"]) .film-shot {
+  display:grid; grid-template:100% / 100%; place-items:center;
+}
+.is-film:is([data-project="forum"],[data-project="morandi"]) .film-shot > img {
+  width:min(100%,calc(var(--aperture-h) * var(--still-aspect))); height:auto;
+}
+button,input,select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+a { color:inherit; }
+:focus-visible { outline:2px solid #784326; outline-offset:4px; }
+.sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.signature { font:400 clamp(22px,2.2vw,39px)/1 Georgia,"Times New Roman",serif; letter-spacing:-.045em; color:var(--ink); }
+[data-mast], [data-chapter-nav] { margin-inline:var(--margin); }
+[data-mast] { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); padding:clamp(18px,2vw,36px) 0; }
+/* The three runs reuse the original printed glyphs, in the new chapter order. */
+.curation-name { white-space:nowrap; }
+@supports (mask-size:5em 1em) or (-webkit-mask-size:5em 1em) {
+  .curation-name > span { display:inline-block; position:relative; width:2em; height:1em; line-height:1; vertical-align:-.08em; color:transparent; }
+  .curation-name > span::before {
+    content:""; position:absolute; inset:0; background:var(--ink);
+    -webkit-mask:url("assets/type/events-title.png") var(--word-offset) center / 5em 1em no-repeat;
+    mask:url("assets/type/events-title.png") var(--word-offset) center / 5em 1em no-repeat;
+  }
+  .section-intro .curation-name > span::before { background:var(--light); }
+  .curation-name > span:nth-child(1) { --word-offset:-3em; }
+  .curation-name > span:nth-child(2) { --word-offset:-2em; width:1em; }
+  .curation-name > span:nth-child(3) { --word-offset:0em; }
+}
+@media print, (forced-colors:active) {
+  .curation-name > span { display:inline; height:auto; width:auto; color:inherit; vertical-align:baseline; }
+  .curation-name > span::before { display:none; }
+}
+.catalogue-return { display:inline-flex; align-items:center; gap:.65em; padding-block:.4rem; font:400 clamp(15px,1.3vw,21px)/1.25 var(--han); text-decoration:none; }
+.catalogue-return span[aria-hidden] { font:1.1em/1 var(--sans); }
+[data-chapter-nav] { margin-top:clamp(35px,6vw,100px); padding:clamp(22px,3vw,55px) 0; border-top:1px solid var(--line); }
+.chapter-nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.chapter-next { display:flex; align-items:center; gap:clamp(12px,1.6vw,32px); text-decoration:none; }
+.chapter-next img { width:clamp(65px,9.5vw,160px); height:auto; aspect-ratio:1.64; object-fit:cover; }
+.chapter-next small { display:block; font:400 13px/1.6 var(--han); color:var(--muted); }
+.chapter-next strong { display:block; font:400 clamp(20px,2.05vw,34px)/1.4 var(--han); }
+.chapter-next i { font:normal 1em var(--sans); }
+@media (hover:hover) {
+ .catalogue-return:hover,.chapter-next:hover strong { text-decoration:underline; text-underline-offset:.2em; }
+}
+body[data-project="dali"] [data-entry-image], .chapter-next[data-target="dali"] img { view-transition-name:venue-dali; }
+body[data-project="morandi"] [data-entry-image], .chapter-next[data-target="morandi"] img { view-transition-name:venue-morandi; }
+body[data-project="forum"] [data-entry-image], .chapter-next[data-target="forum"] img { view-transition-name:venue-forum; }
+@view-transition { navigation:auto; }
+::view-transition-group(*) { animation-duration:.35s; animation-timing-function:cubic-bezier(.2,.7,.22,1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.17s; }
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation-duration:.001s; }
+  .enter i { transition:none; }
+}
+html:has(#detail[open]) { overflow:hidden; }
+#detail { position:fixed; inset:0; width:100%; max-width:none; height:100%; height:100dvh; max-height:none; margin:0; padding:0 var(--margin); border:0; background:#191a17; color:#f6f4ed; }
+#detail::backdrop { background:#191a17; }
+#detail[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+.detail-top,.detail-foot { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:clamp(12px,1.8vw,28px) 0; }
+.detail-top h2 { margin:0; font:400 clamp(19px,2.1vw,35px)/1.35 var(--han); }
+.detail-foot { font:14px/1.5 var(--han); }
+#detail button { flex-shrink:0; border:0; border-bottom:1px solid #77776f; padding:8px 0; font:400 15px/1.4 var(--han); color:inherit; background:transparent; }
+#detail :focus-visible { outline-color:#d9ac7c; }
+#detail-window { overflow:hidden; position:relative; touch-action:none; }
+#detail-window.zoomed {
+  cursor:grab;
+  clip-path:inset(var(--photo-insets,0px) round var(--photo-radius));
+}
+#detail-window.zoomed:active { cursor:grabbing; }
+#detail-window.zoomed:focus-visible::after {
+  content:""; position:absolute; inset:var(--photo-insets,0px);
+  border:2px solid #d9ac7c; border-radius:var(--photo-radius); pointer-events:none;
+}
+#detail-img { position:absolute; left:0; top:0; max-width:none; user-select:none; -webkit-user-drag:none; transform-origin:top left; }
+#photo-credit { color:#cbc9bd; }
+@media (max-width:500px) {
+ .chapter-next img { width:57px; }
+ .chapter-next { gap:9px; }
+ .chapter-nav { gap:8px; }
+}

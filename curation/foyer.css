@@ -1,0 +1,168 @@
+@view-transition { navigation:none; }
+@property --center-yaw { syntax:"<angle>"; inherits:true; initial-value:-26deg; }
+@property --left-hinge { syntax:"<angle>"; inherits:true; initial-value:62deg; }
+@property --right-hinge { syntax:"<angle>"; inherits:true; initial-value:62deg; }
+:root {
+  --stock:#080f20; /* Selected works background in the main portfolio. */
+  background:var(--stock); color-scheme:dark;
+}
+.foyer {
+  --ink:#f4f1e9;
+  --gutter:clamp(20px,4.6vw,80px);
+  background:var(--stock); color:var(--ink);
+}
+.foyer > .portfolio-chapter-return {
+  position:fixed; inset:clamp(8px,2vw,24px) auto auto var(--gutter); z-index:3;
+  display:inline-flex; align-items:center; gap:.4em; min-height:44px;
+  color:inherit; font:500 13px/1.2 var(--sans); white-space:nowrap;
+  text-decoration:none; text-underline-offset:.25em;
+}
+.foyer > .portfolio-chapter-return:is(:hover,:focus-visible) { text-decoration:underline; }
+.foyer > .portfolio-chapter-return:focus-visible { outline:2px solid #f1ce98; outline-offset:3px; }
+.foyer-cover { min-height:100svh; }
+.cover-inner {
+  max-width:1920px; min-height:100svh;
+  margin-inline:auto; padding:clamp(26px,3vw,52px) var(--gutter);
+  display:grid; align-content:stretch; align-items:center;
+  grid-template: "copy art" minmax(0,1fr) / minmax(0,.65fr) minmax(0,1.35fr);
+  column-gap:clamp(12px,2vw,44px);
+}
+.cover-copy { grid-area:copy; padding-block-end:2.6vw; }
+.foyer-cover h1 { margin:0; font:400 clamp(44px,5.45vw,104px)/1.1 var(--han); }
+.cover-quote { margin:clamp(18px,2vw,30px) 0 0; color:#dedaca; font:400 clamp(17px,1.5vw,29px)/1.65 var(--han); }
+.cover-quote.intro-ink-copy { display:flex; flex-direction:column; align-items:flex-start; gap:.45em; }
+.cover-quote.intro-ink-copy wbr { display:none; }
+
+/* A Z-fold has three equal, rigid leaves. Its fixed middle section defines both
+   hinge lines. All three share the camera and the same centred vanishing point. */
+.paper-stage {
+  --center-yaw:-26deg; --left-hinge:62deg; --right-hinge:62deg;
+  --left-bend:sin(calc(var(--left-hinge) / 2));
+  --right-bend:sin(calc(var(--right-hinge) / 2));
+  grid-area:art; position:relative; isolation:isolate; container-type:inline-size;
+  width:100%; aspect-ratio:16/9; background:var(--stock);
+}
+.camera { position:absolute; inset:0; perspective:165cqi; perspective-origin:50% 46%; }
+.leaves {
+  position:absolute; top:46%; left:50%; width:28%; aspect-ratio:.69;
+  transform:translate(-50%,-50%) rotateY(var(--center-yaw));
+  transform-style:preserve-3d;
+}
+.leaf {
+  position:absolute; inset:0;
+  transform-style:preserve-3d; text-decoration:none; outline:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.leaf-dali { inset-inline:-100% 100%; transform-origin:100% 50%; transform:rotateY(var(--left-hinge)); --face:#fcfbf9; --framing:50% 38%; }
+.leaf-forum { --face:#48288d; --framing:50% 45%; }
+.leaf-morandi { inset-inline:100% -100%; transform-origin:0 50%; transform:rotateY(var(--right-hinge)); --face:#514338; --framing:46% 50%; }
+.paper-front {
+  position:absolute; inset:0; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; overflow:hidden;
+  background:var(--face); backface-visibility:hidden; -webkit-backface-visibility:hidden;
+}
+.paper-front > img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:var(--framing); }
+/* Trim the photographed book board so its worn rim does not read as a second paper edge. */
+.leaf-morandi .paper-front > img { transform:scale(1.065); transform-origin:50% 45%; }
+/* The matte print has ambient fill and a broad light above and to camera-left.
+   The same yaw drives the face normal and the hinge, including every film frame. */
+.leaf { --incidence:max(0,cos(calc(var(--face-yaw) + 32deg))); }
+.leaf-dali { --face-yaw:calc(var(--center-yaw) + var(--left-hinge)); --light-x:55%; }
+.leaf-forum { --face-yaw:var(--center-yaw); --light-x:-34%; }
+.leaf-morandi { --face-yaw:calc(var(--center-yaw) + var(--right-hinge)); --light-x:-126%; }
+.paper-front > img { filter:brightness(calc(.70 + .33 * var(--incidence))); }
+.paper-front::before, .paper-front::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+}
+.paper-front::before {
+  z-index:1;
+  background:
+    radial-gradient(ellipse 175% 120% at var(--light-x) -24%,rgb(255 238 210 / calc(.055 + .10 * var(--incidence))),transparent 82%),
+    linear-gradient(155deg,transparent 48%,rgb(4 9 20 / .095));
+}
+.paper-front::after { z-index:2; background:var(--shade); }
+.leaf-dali {
+  --shade:linear-gradient(to left,rgb(9 10 19 / calc(.44 * var(--left-bend))),transparent calc(17% * var(--left-bend)));
+}
+.leaf-forum {
+  --shade:
+    linear-gradient(to right,rgb(7 9 20 / calc(.52 * var(--left-bend))),transparent calc(12% * var(--left-bend))),
+    linear-gradient(84deg,rgb(7 9 23 / calc(.68 * var(--left-bend))) 0%,rgb(10 13 28 / calc(.36 * var(--left-bend))) calc(14% * var(--left-bend)),transparent calc(43% * var(--left-bend))),
+    linear-gradient(to left,rgb(255 239 208 / calc(.43 * var(--right-bend))),transparent .7%,transparent);
+}
+.leaf-morandi {
+  --shade:linear-gradient(to right,rgb(255 242 215 / calc(.32 * var(--right-bend))),transparent .6%,rgb(5 9 18 / calc(.14 * var(--right-bend))) 1.3%,transparent 9%);
+}
+.desk-shadow {
+  position:absolute; top:83.5%; left:var(--shadow-left,14%); width:var(--shadow-width,71%); height:3%;
+  background:#01030ab3; filter:blur(1.3cqi); border-radius:50%;
+}
+.leaf-title {
+  position:absolute; inset:100% 0 auto; padding-top:clamp(10px,1cqi,20px);
+  display:flex; justify-content:center; align-items:center; gap:.45em;
+  color:var(--ink); text-align:center; white-space:nowrap;
+  font:400 clamp(13px,2.05cqi,23px)/1.3 var(--han); backface-visibility:hidden;
+}
+.leaf-title > i:last-child { font:400 .8em/1 var(--sans); color:#d2cdbb; }
+.leaf-title img { width:auto; height:1em; filter:brightness(0) invert(94%) sepia(14%); }
+.leaf:focus-visible .paper-front::after { outline:2px solid #f6e5a7; outline-offset:-3px; }
+/* Rotations propagate through the common hinge, including when the middle face opens. */
+@media (prefers-reduced-motion:no-preference) {
+  .paper-stage:not([data-film-active],[data-reference]) {
+    --pull-ease:580ms cubic-bezier(.22,.7,.22,1);
+    transition:--center-yaw var(--pull-ease),--left-hinge var(--pull-ease),--right-hinge var(--pull-ease);
+  }
+  .paper-stage:not([data-film-active],[data-reference]) .desk-shadow {
+    transition:left 580ms cubic-bezier(.22,.7,.22,1),width 580ms cubic-bezier(.22,.7,.22,1);
+  }
+  .paper-stage[data-pull="dali"] {
+    --shadow-left:11%; --shadow-width:74%;
+    --left-hinge:31deg;
+  }
+  .paper-stage[data-pull="forum"] {
+    --shadow-left:10%; --shadow-width:78%;
+    --center-yaw:-5deg;
+    --left-hinge:36deg;
+    --right-hinge:36deg;
+  }
+  .paper-stage[data-pull="morandi"] {
+    --shadow-width:79%;
+    --right-hinge:33deg;
+  }
+}
+.paper-stage[data-state="gathered"] { --center-yaw:-46deg; --left-hinge:105deg; --right-hinge:105deg; }
+.paper-stage[data-state="gathered"] .desk-shadow { left:24%; width:50%; }
+.paper-stage:is([data-state="gathered"],[data-film-active],[data-reference]) .leaf-title { visibility:hidden; }
+.opening-film {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  background:var(--stock); pointer-events:none;
+  mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),
+             linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);
+  mask-composite:intersect;
+}
+.skip-film {
+  position:absolute; inset:auto 2% 1% auto; z-index:1; padding:.45em .8em;
+  border:1px solid #ada990; border-radius:1.2em; background:var(--stock); color:var(--ink);
+  font:400 clamp(12px,1.6cqi,16px)/1.4 var(--han);
+}
+.skip-film[hidden] { display:none; }
+@media(max-width:820px) {
+  .cover-inner {
+    min-height:100svh; max-width:740px;
+    grid-template:"copy" auto "art" auto / minmax(0,1fr);
+    align-content:start; row-gap:0; padding:24px 0 max(30px,7svh);
+  }
+  .cover-copy { margin-inline:var(--gutter); }
+  .cover-copy { padding:clamp(30px,9svh,92px) 0 clamp(24px,4.3svh,50px); }
+  .foyer-cover h1 { font-size:clamp(40px,10vw,76px); }
+  .cover-quote { margin-top:14px; font-size:clamp(16px,3.6vw,23px); }
+  .cover-quote.intro-ink-copy { display:block; }
+  .cover-quote.intro-ink-copy wbr { display:inline; }
+  .leaf-title { font-size:clamp(13px,3cqi,19px); gap:.2em; }
+}
+@media(max-width:820px) and (orientation:portrait) {
+  .foyer-cover { overflow-x:clip; }
+  .cover-inner { grid-template-rows:minmax(auto,.82fr) minmax(auto,1.18fr); }
+  .cover-copy { align-self:end; }
+  .paper-stage { width:110%; margin-inline-start:-5%; align-self:start; }
+  .skip-film { right:7%; }
+}
