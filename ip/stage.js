@@ -5,6 +5,7 @@ window.PeepholeStage = (() => {
   const cx = 950, cy = 533;
   const crop = {left:438, top:2, width:1024, height:1058};
   const tileBox = [516.2,78.3,870,907.5];
+  const fallbackPoster = '/ip/ip-near.webp';
   const inner = new Path2D();
   inner.ellipse(cx,cy,416,431,0,0,Math.PI*2);
   const clamp = t => Math.max(0,Math.min(1,t));
@@ -35,7 +36,7 @@ window.PeepholeStage = (() => {
         assets.stars=PeepholeStars.fromAtlas(atlas);
       }).catch(()=>{});
       const [glide,poster] = await Promise.all([
-        loadClip('clip.json'),coverPhoto.decode().then(()=>createImageBitmap(coverPhoto))
+        loadClip('clip.json?v=20261209-web'),coverPhoto.decode().then(()=>createImageBitmap(coverPhoto))
       ]);
       return Object.assign(assets,{glide,poster});
     })().catch(error=>{assetsPromise=null;throw error;});
@@ -66,6 +67,7 @@ window.PeepholeStage = (() => {
     let sparkle=0, lastTick=0, started=0, lastBucket=-1;
     let lastFrame=-1,lastStars='',lastCover=-1,lastTransform='',lastSurface='',shellReady=false,shellPrepared=false;
     let firstFocusFrame=0;
+    let pendingAction=null,assetWait=0;
     canvas.style.transformOrigin='0 0';
 
     // Keep the blurred inner layer in the very first paint. Start its clock
@@ -194,7 +196,7 @@ window.PeepholeStage = (() => {
       canvas.dataset.beat=['idle','observe','experience'][scene];
       canvas.dataset.progress=String(scene===0?0:1);
       if (scene>0 || options?.reduced || reduced.matches) finishFocus();
-      if (scene>0 && (failed || !g)) poster.src='/ip/ip-near.png';
+      if (scene>0 && (failed || !assets || !g)) poster.src=fallbackPoster;
       render();
     }
     function twinkle(timestamp) {
@@ -213,13 +215,40 @@ window.PeepholeStage = (() => {
         sparkle=requestAnimationFrame(twinkle);
       }
     }
+    function clearAssetWait() {
+      clearTimeout(assetWait);
+      pendingAction=null;
+    }
+
+    function finishWithPoster(action) {
+      clearAssetWait();
+      playing=null;
+      settled(action.to);
+      options.onProgress(1);
+      options.onFinish();
+      syncPlayback();
+    }
+
     function transition(action) {
       if (playing===action && motion && !options.reduced && !reduced.matches) return;
       motion?.kill();motion=null;playing=action;lastBucket=-1;
       if (failed || !g || options.reduced || reduced.matches) {
-        settled(action.to);options.onProgress(1);options.onFinish();return;
+        finishWithPoster(action);
+        return;
       }
-      if (!assets) {render();return;}
+      if (!assets) {
+        if (pendingAction!==action) {
+          clearAssetWait();
+          pendingAction=action;
+          if (action.to>0) poster.src=fallbackPoster;
+          assetWait=setTimeout(()=>{
+            if (!destroyed && options?.active===action) finishWithPoster(action);
+          },6500);
+        }
+        render();
+        return;
+      }
+      clearAssetWait();
       const from=action.from,to=action.to;
       model.position=from; model.cover=from===0?1:0;
       canvas.dataset.beat=action.index===0?'approach':'experience';
@@ -248,6 +277,7 @@ window.PeepholeStage = (() => {
       options=next;
       if (next.active) transition(next.active);
       else {
+        clearAssetWait();
         motion?.kill();motion=null;playing=null;settled(next.scene);
       }
       syncPlayback();
@@ -295,6 +325,7 @@ window.PeepholeStage = (() => {
     });
     return {setState,destroy(){
       destroyed=true;
+      clearAssetWait();
       if (sparkle) cancelAnimationFrame(sparkle);
       if (firstFocusFrame) cancelAnimationFrame(firstFocusFrame);
       destroyGlass?.();light?.destroy();gaze?.destroy();motion?.kill();sizes.disconnect();visibility.disconnect();
